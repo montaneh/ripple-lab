@@ -235,7 +235,7 @@ globalThis.RippleMind = (() => {
     // Only accepted work changes the long-lived preferences. No votes here.
     const prev = history[0]?.ear || null;
     const tooClose =
-      history.slice(0, 6).some((s) => dist(s.ear, best.v) < (history.length < 2 ? 0.039 : 0.07)) ||
+      history.slice(0, 6).some((s) => dist(s.ear, best.v) < (history.length < 2 ? 0.039 : 0.054)) ||
       history.some((s) => s.o.id === o.id && dist(s.o.flux, o.flux) < 0.006);
     if (tooClose || best.quality < 0.57) return { state: m, reason: 'quiet', tried: count };
     m.taste = t.map((x, i) => fmt(0.84 * x + 0.16 * best.v[i]));

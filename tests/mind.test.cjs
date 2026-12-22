@@ -376,3 +376,14 @@ test('WAV is stereo little-endian PCM16 with correct sizes, linked normalization
   assert.ok(Math.abs(bytes.readInt16LE(bytes.length - 4)) < 25);
   assert.ok(Math.abs(bytes.readInt16LE(bytes.length - 2)) < 13);
 });
+
+test('same source contour with a new timestamp cannot trigger another letter', async () => {
+  const o = observation();
+  const one = await mind.study(mind.init(), o, { time });
+  assert.ok(one.piece);
+  const later = { ...o, key: o.key + '-later', when: new Date(time + 60000).toISOString() };
+  const two = await mind.study(one.state, later, { time: time + 60000 });
+  assert.equal(two.reason, 'quiet');
+  assert.equal(two.state.history.length, 1);
+  assert.deepEqual(two.state.taste, one.state.taste);
+});
