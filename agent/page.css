@@ -137,8 +137,9 @@ nav {
   color: #a5b6c9;
   font-size: 14px;
 }
-nav a {
+nav > * {
   padding: 9px 0;
+  white-space: nowrap;
 }
 nav [aria-current] {
   position: relative;

@@ -382,15 +382,17 @@
   window.addEventListener('blur', () => {
     for (const id of [...pointers.keys()]) release(id);
   });
+  function leave() {
+    if (recording) finish();
+    else stop();
+  }
+  window.addEventListener('ripple:leave', leave);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      if (recording) finish();
-      stop();
-    }
+    if (document.hidden) leave();
   });
   function frame() {
     requestAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden || document.documentElement.hasAttribute('data-lab-away')) return;
     let contacts, hits, t, aspect, idle;
     if (playing) {
       t = Math.max(0, Sound.time() - start);
@@ -641,7 +643,8 @@
       e.returnValue = true;
     }
   });
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', (e) => {
+    if (new URL(e.oldURL).pathname !== location.pathname) return;
     if (!location.hash.startsWith('#patch1=')) return;
     try {
       const patch = Lab.decode(location.hash);

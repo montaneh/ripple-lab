@@ -10,7 +10,7 @@
       content="让触碰、距离和运动变成声音。用涟漪、光弦和轨道设计一件属于你的乐器，录制手势，带走声音。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="src/style.css?v=3" />
+    <link rel="stylesheet" href="src/style.css?v=4" />
   </head>
   <body>
     <header>
@@ -19,56 +19,10 @@
           <img src="mark.svg" width="44" height="44" alt="" /><strong>Ripple Lab</strong
           ><span>声音交互实验室</span>
         </div>
-        <nav class="labs row" aria-label="两种玩法与声音伙伴">
+        <nav class="labs row" aria-label="实验室" data-labs>
           <span aria-current="page">自由实验</span>
-          <a id="nextBeat" href="next/" target="_blank" rel="noopener" class="row">
-            <svg
-              width="23"
-              height="23"
-              viewBox="0 0 42 42"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 24c5 0 6-13 11-13s7 21 13 21 6-15 14-15M2 30c7 0 8-12 12-12 5 0 6 20 13 20 6 0 8-15 13-15"
-                opacity=".55"
-              />
-              <path d="M3 17c6 0 6-12 11-12 6 0 7 21 12 21s8-16 14-16" />
-            </svg>
-            <b>下一拍 · 合奏成曲</b>
-
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 13 13 3M4 3h9v9" />
-            </svg>
-          </a>
-          <a id="tideAgent" href="agent/" target="_blank" rel="noopener" aria-label="汐 · 声音伙伴"
-            ><svg
-              width="22"
-              height="22"
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-            >
-              <ellipse cx="16" cy="16" rx="15" ry="9" transform="rotate(-40 16 16)" />
-              <ellipse cx="16" cy="16" rx="9" ry="5" transform="rotate(-40 16 16)" />
-              <circle cx="16" cy="16" r="2" fill="currentColor" /></svg
-            >汐<span>声音伙伴</span> ↗</a
-          >
+          <a id="nextBeat" href="next/">下一拍</a>
+          <a id="tideAgent" href="agent/">汐 · 声音伙伴</a>
         </nav>
         <div class="tools">
           <div class="volume">
@@ -239,6 +193,7 @@
     <script src="src/audio.js"></script>
     <script src="src/visuals.js"></script>
     <script src="src/ui.js"></script>
-    <script src="src/player.js?v=2"></script>
+    <script src="src/player.js?v=3"></script>
+    <script src="src/labs.js"></script>
   </body>
 </html>

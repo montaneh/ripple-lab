@@ -435,6 +435,10 @@
       toggle();
     }
   });
+  window.addEventListener('ripple:leave', () => {
+    pointers.clear();
+    stop();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && playing) stop();
   });
@@ -809,6 +813,7 @@
     if (
       !current ||
       document.hidden ||
+      document.documentElement.hasAttribute('data-lab-away') ||
       stamp - previousFrame < (playing ? 0.019 : reduced ? 0.16 : 0.041)
     )
       return;
@@ -887,7 +892,9 @@
       return false;
     }
   }
-  window.addEventListener('hashchange', receive);
+  window.addEventListener('hashchange', (e) => {
+    if (new URL(e.oldURL).pathname === location.pathname) receive();
+  });
   if (!receive()) {
     const recent = list()[0];
     openPiece(

@@ -265,6 +265,7 @@ document.addEventListener('keydown', (e) => {
     else play();
   }
 });
+window.addEventListener('ripple:leave', softPause);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && (playing || starting || Vocal.active())) softPause();
 });
@@ -311,6 +312,7 @@ let lastDraw = -10,
   nextProgress = -10;
 function animate() {
   requestAnimationFrame(animate);
+  if (document.hidden || document.documentElement.hasAttribute('data-lab-away')) return;
   const stamp = now();
   if (!playing && stamp - lastDraw < (reduce ? 0.1 : 0.04)) return;
   lastDraw = stamp;

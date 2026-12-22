@@ -22,6 +22,8 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 **[下一拍 · 合奏成曲](https://montaneh.github.io/ripple-lab/next/)**　也可以让乐器先开口。点「它先弹」，等到某一声让你想接下去，按 `A S K L` 或划过四颗水珠。停一会儿，听它怎么回答。想跟着跳，就点「编成一首」。
 
+用顶部的「自由实验」「下一拍」「汐 · 声音伙伴」在同一浏览器标签页里切换。切走时演奏停止，切回来可以继续编辑。刷新或关闭页面前，请保存作品并导出需要保留的人声。
+
 两边的作品各自保存。只有录完手势再点「把前两小节带去『下一拍』合奏」，才会新开一份副本。链接片段里只有前 4.8 秒内最多 24 次落音的相对时间、位置分区和力度。原来的作品仍在原标签页。
 
 ## 汐 · 一个独立探索的声音伙伴
@@ -139,7 +141,9 @@ Ripple Lab is a playable workbench for inventing touch instruments. Tap two poin
 
 ### Two ways to play
 
-**[Instrument Lab](https://montaneh.github.io/ripple-lab/)** remains the original free-form workbench. **[Next Beat](https://montaneh.github.io/ripple-lab/next/)** opens separately. To bring a gesture across, use the optional link below a recording. It carries up to 24 strikes from the first 4.8 seconds as relative times, lanes and intensities in the URL fragment. Each transfer creates a separate copy.
+Use the top navigation to switch between **[Instrument Lab](https://montaneh.github.io/ripple-lab/)**, **[Next Beat](https://montaneh.github.io/ripple-lab/next/)** and **[Tide](https://montaneh.github.io/ripple-lab/agent/)** in one browser tab. Switching stops playback and keeps each session available. Save your work and export vocals before refreshing or closing the tab.
+
+To bring a gesture across, use the optional link below a recording. It carries up to 24 strikes from the first 4.8 seconds as relative times, lanes and intensities in the URL fragment. Each transfer creates a separate copy.
 
 1. Press **它先弹** to hear the instrument start a phrase. Answer on the four droplets or press `A S K L`. A second player can use `Z X C V`. Leave space for a reply.
 2. Open **声音实验** to adjust brightness and the chance of a surprise. Try a local sound file to shape a new phrase with its dynamics and brightness. Motion, breath sounds and MIDI are optional inputs.

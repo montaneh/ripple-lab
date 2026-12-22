@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#061119" />
     <title>下一拍 · Next Beat — Ripple Lab</title>
-    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="main.css?v=2" />
   </head>
   <body>
     <header>
@@ -25,9 +25,13 @@
               opacity=".66"
             />
             <path d="M3 17c6 0 6-12 11-12 6 0 7 21 12 21s8-16 14-16" /></svg
-          ><b>下一拍</b><small>NEXT BEAT</small
-          ><a id="home" href="../" target="_blank" rel="noopener" aria-label="打开 Ripple Lab 自由实验">自由实验 ↗</a>
+          ><b>下一拍</b><small>NEXT BEAT</small>
         </div>
+        <nav aria-label="实验室" data-labs>
+          <a id="home" href="../">自由实验</a>
+          <span aria-current="page">下一拍</span>
+          <a id="tideAgent" href="../agent/">汐 · 声音伙伴</a>
+        </nav>
         <div class="headright">
           <button id="settings"><i data-icon="sliders"></i>声音实验</button
           ><button class="port" id="save"><i data-icon="save"></i>导出作品</button>
@@ -238,7 +242,8 @@
     <script src="partner.js"></script>
     <script src="engine.js"></script>
     <script src="studio.js"></script>
-    <script src="surface.js"></script>
-    <script src="save.js"></script>
+    <script src="surface.js?v=2"></script>
+    <script src="save.js?v=2"></script>
+    <script src="../src/labs.js"></script>
   </body>
 </html>

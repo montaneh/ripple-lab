@@ -49,6 +49,7 @@ async function pageBlob() {
     : document.documentElement.cloneNode(true);
   const get = (id) => copy.querySelector('#' + id);
   if (hosted) {
+    copy.querySelector('script[src="../src/labs.js"]')?.remove();
     const link = copy.querySelector('link[rel=stylesheet]'),
       css = document.createElement('style');
     css.textContent = await loadFile(link.getAttribute('href'));
@@ -84,6 +85,7 @@ async function pageBlob() {
   get('wavDown').disabled = false;
   get('toast').className = '';
   get('home').href = 'https://montaneh.github.io/ripple-lab/';
+  get('tideAgent').href = 'https://montaneh.github.io/ripple-lab/agent/';
   get('seed').textContent = JSON.stringify({ key: Date.now().toString(36), ...project() })
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e');

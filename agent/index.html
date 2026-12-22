@@ -9,7 +9,7 @@
       content="听汐把潮位、地磁、风和野外录音写成声音。点亮一条光带，和它一起完成这封声音来信。"
     />
     <title>汐 · 声音创造 Agent ｜ Ripple Lab</title>
-    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="page.css?v=2" />
   </head>
   <body>
     <header>
@@ -29,9 +29,10 @@
             <circle cx="34" cy="5" r="2.6" fill="#ffc191" stroke="none" /></svg
           >Ripple Lab</a
         >
-        <nav aria-label="实验室">
-          <a href="../">自由实验</a><a href="../next/">下一拍</a
-          ><a aria-current="page" href="./">汐 <span>· 声音伙伴</span></a>
+        <nav aria-label="实验室" data-labs>
+          <a href="../">自由实验</a>
+          <a href="../next/">下一拍</a>
+          <span aria-current="page">汐 · 声音伙伴</span>
         </nav>
         <button id="archive"><i data-icon="case"></i>来信夹 <b id="total">0</b></button>
       </div>
@@ -188,6 +189,7 @@
     <script src="codec.js"></script>
     <script src="arrival.js"></script>
     <script src="visual.js"></script>
-    <script src="studio.js"></script>
+    <script src="studio.js?v=2"></script>
+    <script src="../src/labs.js"></script>
   </body>
 </html>
