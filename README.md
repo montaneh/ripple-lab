@@ -2,11 +2,15 @@
 
 **两根手指碰了两次水面，第三个声音从哪里来？**
 
-[打开工作台 · Play in your browser](https://montaneh.github.io/ripple-lab/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)
+[打开工作台 · Play in your browser](https://montaneh.github.io/ripple-lab/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
 
 [![Ripple Lab 的涟漪琴工作台，水面上的两圈波相遇，右侧可以定义动作如何改变声音](docs/workbench.jpg)](https://montaneh.github.io/ripple-lab/)
 
 Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，再把声音的规则一点点改成自己的。录下一笔，听它穿过水面、琴弦和几组不同的节拍。
+
+## 愿景
+
+> **希望 Ripple Lab 最终能让一个从未学过乐器的人，创造出一件世界上只有他自己才会发明的乐器。**
 
 ## 第一件作品，试着写一场雨
 
@@ -38,6 +42,18 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 单段录制上限 30 秒，首次触碰开始计时。直接演奏不会自动替换录音。清理浏览器数据会影响作品夹，重要作品请另存 JSON。工作台在设备上计算声音，无需登录、麦克风或采样包。分享链接只编码当前规则，任何拿到链接的人都能查看和使用它。
 
+## 未来的探索方向
+
+未来它可以逐渐支持自定义声音生成规则、身体动作与呼吸输入、AI 辅助声音探索、多人感知共创，甚至脑机接口实验。
+
+这些想法还在探索中。我想从五个问题开始。
+
+- **自定义声音生成规则**　能不能亲手画一条曲线，决定手指滑到多快时，一滴水声会变成一场雨？
+- **身体动作与呼吸输入**　能不能用一次呼气决定声音延续多久，用身体重心的转移改变音色？
+- **AI 辅助声音探索**　当你说「我想听见冰面下的水流」，AI 能否给出几种可演奏的声音，让你边听边改，直到它接近你脑海里的那一声？
+- **多人感知共创**　两个人各自带着一套声音规则进入同一片水面，能否只在波纹相遇时，共同创造出第三种声音？
+- **脑机接口实验**　如果你想象自己在拨弦，能否从脑电信号中找到可重复的变化，让它控制声音的某个细节？
+
 ## 本地运行
 
 可直接打开 `index.html`。为获得稳定的本地存储行为，也可以用静态服务器运行。
@@ -56,6 +72,22 @@ node --test tests/engine.test.cjs
 
 ## English
 
+### Vision
+
+> **I hope Ripple Lab will one day let someone who has never learned to play an instrument invent one that only they could have imagined.**
+
+### Play Ripple Lab
+
 Ripple Lab is a playable workbench for inventing touch instruments. Tap two points and listen for the note that arrives when their waves meet. Record a gesture once, then hear the same motion pluck strings or drive overlapping clocks. Map position, radius or speed to pitch and brightness. Switch between A and B to hear what changed.
 
 [Play Ripple Lab](https://montaneh.github.io/ripple-lab/) in a modern browser. The interface is in Chinese. Look for **录制** to record, **分享乐器** to share a playable patch, **保存作品** to keep both patches and the gesture, and **导出 WAV** to render stereo audio. The project runs locally without an account or a build step.
+
+### Future explorations
+
+Here are five questions I’d like to explore in future versions of Ripple Lab.
+
+- **Custom sound generation rules** — Could you draw a curve that decides how fast your finger has to move before a single drop turns into a rainstorm?
+- **Movement and breath** — Could a single exhale set the length of a note, while a shift in your weight changes its timbre?
+- **AI-assisted sound exploration** — If you said, “I want to hear water flowing beneath the ice,” could AI offer several playable sounds for you to shape by ear until one matches what you imagined?
+- **Creating together through shared perception** — Could two people bring their own sound rules to the same pool and create a third sound together only when their ripples meet?
+- **Brain–computer interface experiments** — When you imagine plucking a string, could we find a repeatable change in your EEG signal and use it to control one detail of the sound?
