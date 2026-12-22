@@ -1,6 +1,6 @@
 import { prepareSound } from './sound.mjs';
 import { createRoom } from './room.mjs';
-import { openRemoteHost, openRemoteGuest, closeRemote, remoteActive } from './remote.mjs';
+import { inviteURL, openSession, readInvite } from './remote.mjs?v=1';
 import { validateRule } from './encounter.mjs';
 const $ = (q) => document.querySelector(q);
 const show = (el, on = true) => (el.hidden = !on);
@@ -30,6 +30,12 @@ const setLabels = (pose) => {
 setLabels(false);
 
 const room = createRoom();
+let session = null,
+  phase = 'local',
+  guestId = null,
+  roomId = null,
+  armed = false,
+  errorText = '';
 let remote = false,
   turn = 0,
   cameraRequest;
@@ -114,6 +120,7 @@ function connect(channel, guest = false) {
   members = [];
   selected.clear();
   conn = channel;
+  if (guest) ui();
   conn.onmessage = ({ data }) => {
     let m;
     try {
@@ -135,6 +142,7 @@ function connect(channel, guest = false) {
       setTimeout(sync, 600);
       show($('#camera'), host);
       ui();
+      startTogether();
     } else if (m.op === 'sync') {
       const rtt = Date.now() - m.sent;
       if (rtt < best) {
@@ -160,9 +168,9 @@ function connect(channel, guest = false) {
           ? '本机演奏'
           : members.length + ' 台设备' + (membersHere().length > 1 ? ' 正在合奏' : ' 已连接'),
       );
-      $('#inviteLabel').textContent = members.length > 1 ? '合奏中' : '邀请';
-      show($('#invite .long'), members.length === 1);
+      refreshRoom();
       ui();
+      startTogether();
     } else if (m.op === 'join' && needJoin) {
       if (away()) {
         needJoin = false;
@@ -171,6 +179,7 @@ function connect(channel, guest = false) {
         return;
       }
       needJoin = false;
+      armed = false;
       start = m.start;
       sourceTime = Math.max(0, (Date.now() + offset - start) / 1000);
       position = sourceTime;
@@ -204,16 +213,15 @@ function connect(channel, guest = false) {
       options();
     }
   };
-  conn.onclose = (e) => {
-    online = false;
-    needJoin = false;
-    if (stage === 'live') finish();
-    if (guest) {
-      connect(room.connect());
-      feedback('合奏已断开，可以继续本机演奏');
-    } else $('#crew').textContent = '连接已结束';
-    ui();
-  };
+  // The relay owns remote closures, including stale links and room limits.
+  if (!guest)
+    conn.onclose = () => {
+      online = false;
+      needJoin = false;
+      if (stage === 'live') finish();
+      $('#crew').textContent = '连接已结束';
+      ui();
+    };
 }
 function options() {
   const active = selected.has(other);
@@ -233,7 +241,17 @@ function ui() {
   document.body.classList.toggle('ended', done || replaying);
   show(begin, idle || done);
   begin.disabled = loading || needJoin || !online;
-  label(!online ? '连接中…' : loading ? '载入声音…' : done ? '再演奏' : '自由探索');
+  label(
+    !online
+      ? '连接中…'
+      : loading
+        ? '载入声音…'
+        : done
+          ? '再演奏'
+          : members.length > 1 || remote
+            ? '加入合奏'
+            : '自由探索',
+  );
   show(end, live);
   show($('#pads'), idle || live);
   show(replay, done || replaying);
@@ -243,7 +261,9 @@ function ui() {
   show(example, idle);
   show($('#library'), !demo);
   help.textContent = idle
-    ? '轻点水面，再画一道弧。或者，按你自己的方式来。'
+    ? remote || members.length > 1
+      ? '轻触海面加入合奏。点一下打鼓，划一道弧奏出旋律。'
+      : '轻点水面，再画一道弧。或者，按你自己的方式来。'
     : done
       ? '收尾后可回放、保存。再演奏会开启新的一段。'
       : demo
@@ -276,6 +296,12 @@ async function prepare() {
 
 async function enter() {
   const ticket = turn;
+  if (!online && phase === 'opening' && guestId) {
+    armed = true;
+    await prepare();
+    startTogether();
+    return;
+  }
   if (!online || needJoin || !(await prepare()) || ticket !== turn || away()) return;
   if (stage === 'live' || stage === 'replay') return;
   needJoin = true;
@@ -348,7 +374,10 @@ function tick() {
     p.classList.add('hit');
     clearTimeout(p.timer);
     p.timer = setTimeout(() => p.classList.remove('hit'), 180);
-    if (t - e.t < 0.65) audio.play(e);
+    // Guests already hear their own strikes on contact. Keep the returned
+    // note in the shared score, without playing the network echo a second time.
+    const echo = remote && stage === 'live' && e.owner === me && !e.pair;
+    if (!echo && t - e.t < 0.65) audio.play(e);
     if (e.type === 'foot') walk = 1;
     if (stage === 'replay' && !demo && e.type === 'body') lean = e.x * 2 - 1;
     traces.push(e);
@@ -484,12 +513,21 @@ function hit({ type, x, y, power, dancer = 0 }, path = []) {
   const key = dancer + type;
   if (now - (last[key] ?? -1000) < { hand: 100, body: 154, foot: 107 }[type]) return false;
   last[key] = now;
+  if (remote)
+    audio.play({
+      type,
+      x,
+      y,
+      power,
+      who: (me + dancer * 3) % 6,
+      t: Math.max(0, playSecs() - sourceTime),
+    });
   emit({ op: 'hit', type, x, y, power, dancer, path: path.slice(-22) });
   return true;
 }
 function pad(i, sign) {
   if (stage === 'idle') {
-    if (online) pending.push(() => pad(i, sign));
+    if (online || phase === 'opening') pending.push(() => pad(i, sign));
     enter();
     return;
   }
@@ -628,39 +666,174 @@ document.querySelectorAll('dialog').forEach((d) => {
     }
   };
 });
-$('#invite').onclick = () => {
-  const linked = remoteActive() || remote || members.length > 1;
-  show($('#disconnect'), linked);
-  show($('#apart'), !linked);
-  show($('#joinFriend'), !linked);
-  $('#duet').textContent = linked
-    ? '你们正在共享同一片海面。断开后可继续在本机演奏。'
-    : '两个人可以共用这片海面，也可以各自打开声音之海，交换连接码合奏。';
-  $('#invitation').showModal();
+const dialog = $('#invitation');
+const inviteInput = $('#inviteLink');
+const sessionErrors = {
+  4404: '这个房间已结束，请朋友发一条新链接。',
+  4408: '这次合奏已满两小时。可以重新邀请朋友。',
+  4410: '房间已满，稍后可以重试。',
+  4400: '连接收到无法识别的数据，请重新加入。',
 };
-$('#apart').onclick = () => {
-  $('#invitation').close();
-  openRemoteHost(room);
-};
-$('#joinFriend').onclick = () => {
-  $('#invitation').close();
-  openRemoteGuest((channel) => {
-    if (document.documentElement.hasAttribute('data-lab-away')) {
-      channel.close();
-      return;
-    }
-    pauseTake();
-    connect(channel, true);
-  });
-};
-function disconnect() {
-  closeRemote();
-  if (remote) connect(room.connect());
+function refreshRoom() {
+  const linked = phase === 'linked';
+  const opening = phase === 'opening';
+  const failed = phase === 'failed';
+  const owner = !guestId;
+  const count = members.length;
+  $('#inviteTitle').textContent = failed
+    ? '暂时无法合奏'
+    : owner
+      ? '一起进入这片海'
+      : '朋友的声音之海';
+  $('#inviteStatus').textContent = failed
+    ? errorText
+    : opening
+      ? owner
+        ? '正在创建合奏房间…'
+        : '正在进入朋友的房间…'
+      : count > 1
+        ? count + ' 人已连接。'
+        : '把链接发给朋友，打开就能加入。';
+  inviteInput.value = linked ? inviteURL(roomId) : '';
+  show(inviteInput, linked);
+  show($('#copyInvite'), linked);
+  show($('#shareInvite'), linked && typeof navigator.share === 'function');
+  show($('#retryInvite'), failed);
+  $('#retryInvite').textContent = guestId ? '重新加入' : '重新建房';
+  show($('#closeRoom'), linked || opening || !!guestId);
+  $('#closeRoom').textContent = failed
+    ? '回到本机演奏'
+    : opening
+      ? '取消'
+      : owner
+        ? '结束房间'
+        : '离开房间';
+  $('#inviteLabel').textContent = linked
+    ? count > 1
+      ? '合奏中'
+      : '邀请'
+    : opening
+      ? '连接中'
+      : failed
+        ? '重新连接'
+        : '邀请';
+  show($('#invite .long'), !opening && !failed && (!linked || count <= 1));
+  if (opening && guestId) $('#crew').textContent = '正在进入朋友的房间…';
+  else if (linked && owner && count < 2) $('#crew').textContent = '等朋友加入';
 }
-$('#disconnect').onclick = () => {
-  $('#invitation').close();
-  pauseTake();
+function restoreLocal() {
+  if (remote) {
+    pauseTake();
+    connect(room.connect());
+  }
+}
+function clearInvitation() {
+  if (location.hash.startsWith('#room='))
+    history.replaceState(history.state, '', location.pathname + location.search);
+}
+function lost(code) {
+  session = null;
+  roomId = null;
+  phase = 'failed';
+  armed = false;
+  errorText = sessionErrors[code] || '暂时连不上合奏房间。请检查网络后重试，或继续在本机演奏。';
+  if (code === 4404 || code === 4408) {
+    guestId = null;
+    clearInvitation();
+  }
+  restoreLocal();
+  refreshRoom();
+  if (!away() && !$('dialog[open]')) dialog.showModal();
+  else feedback(errorText, 5000);
+}
+function launch(id) {
+  if (session) return;
+  phase = 'opening';
+  guestId = id;
+  roomId = null;
+  errorText = '';
+  refreshRoom();
+  try {
+    session = openSession({
+      room,
+      id,
+      onGuest: (socket) => connect(socket, true),
+      onReady: (value) => {
+        roomId = value;
+        phase = 'linked';
+        refreshRoom();
+        if (guestId) {
+          if (dialog.open) dialog.close();
+          feedback('已进入合奏房间。轻触海面，加入演奏。', 3300);
+        }
+      },
+      onLost: lost,
+    });
+  } catch {
+    lost(1006);
+  }
+}
+function disconnect() {
+  if (!session && phase === 'local') return;
+  session?.close();
+  session = null;
+  roomId = guestId = null;
+  phase = 'local';
+  armed = false;
+  restoreLocal();
+  refreshRoom();
+  if (members.length <= 1) $('#crew').textContent = '本机演奏';
+}
+$('#invite').onclick = () => {
+  if (phase === 'local') launch(null);
+  else refreshRoom();
+  dialog.showModal();
+};
+$('#retryInvite').onclick = () => launch(guestId);
+$('#closeRoom').onclick = () => {
+  dialog.close();
+  clearInvitation();
   disconnect();
+  feedback('已回到本机演奏');
+};
+function armHost() {
+  if (remote || stage !== 'idle' || phase !== 'linked') return;
+  // A copy or share gesture can unlock audio. Do not overwrite an earlier take.
+  armed = true;
+  prepare().then((canPlay) => {
+    if (canPlay) startTogether();
+  });
+}
+function startTogether() {
+  if (!armed || phase !== 'linked' || !audio || away() || stage !== 'idle' || needJoin || !online)
+    return;
+  if (!remote && !members.some((m) => m.i !== me && m.ready)) return;
+  armed = false;
+  enter();
+}
+inviteInput.onclick = () => inviteInput.select();
+$('#copyInvite').onclick = async () => {
+  const url = inviteInput.value;
+  if (!url) return;
+  armHost();
+  try {
+    await navigator.clipboard.writeText(url);
+    $('#inviteStatus').textContent = '已复制。把链接发给朋友，保持这个页面打开。';
+  } catch {
+    inviteInput.focus();
+    inviteInput.select();
+    $('#inviteStatus').textContent = '已选中邀请链接，请复制后发给朋友。';
+  }
+};
+$('#shareInvite').onclick = async () => {
+  const url = inviteInput.value;
+  if (!url) return;
+  armHost();
+  try {
+    await navigator.share({ title: '声音之海', text: '来声音之海，和我一起演奏。', url });
+  } catch (e) {
+    if (e.name !== 'AbortError') $('#inviteStatus').textContent = '系统分享未能打开，请复制链接。';
+  }
 };
 example.onclick = async () => {
   const ticket = turn;
@@ -789,7 +962,7 @@ canvas.onpointerup = (e) => {
     }
   };
   if (stage === 'live') apply();
-  else if (loading || needJoin) pending.push(apply);
+  else if (loading || needJoin || armed) pending.push(apply);
 };
 canvas.onpointercancel = (e) => touches.delete(e.pointerId);
 const pending = [];
@@ -839,13 +1012,43 @@ function leave() {
   disconnect();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
-window.addEventListener('ripple:leave', leave);
+window.addEventListener('ripple:leave', () => {
+  clearInvitation();
+  leave();
+});
 window.addEventListener('pagehide', leave);
 document.addEventListener('visibilitychange', () => {
-  // Keep the invitation alive while copying the two codes between apps.
-  if (document.hidden) pauseTake();
+  // Switching to a messenger to share the link must not end the room.
+  if (document.hidden) {
+    if (session && stage !== 'replay') {
+      cameraRequest?.abort();
+      if (motion) motion();
+      audio?.setVolume(0);
+      touches.clear();
+    } else pauseTake();
+  } else {
+    audio?.setVolume(muted ? 0 : 0.88);
+    if (phase === 'failed' && !document.querySelector('dialog[open]')) dialog.showModal();
+    if (session) {
+      best = Infinity;
+      sync();
+      startTogether();
+    }
+  }
 });
-connect(room.connect());
+const incomingId = readInvite(location.hash);
+if (incomingId) launch(incomingId);
+else {
+  connect(room.connect());
+  if (location.hash.startsWith('#room=')) lost(4404);
+}
+window.addEventListener('hashchange', () => {
+  const id = readInvite(location.hash);
+  if (!id || id === roomId || away()) return;
+  disconnect();
+  pauseTake();
+  launch(id);
+});
 setInterval(() => {
   best = Infinity;
   sync();

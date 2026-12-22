@@ -23,7 +23,7 @@ function trail(path) {
 }
 
 // One clock and one encounter engine per host page. Both the local performer and
-// any WebRTC guests go through exactly the same note validation and playback path.
+// all remote guests go through exactly the same note validation and playback path.
 export function createRoom(now = Date.now) {
   const members = new Map();
   const seats = [0, 1, 2, 3, 4, 5];

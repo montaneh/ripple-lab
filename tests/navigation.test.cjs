@@ -33,7 +33,7 @@ for (const [i, path] of routes.entries()) {
         }
       });
       const modulePath = html.match(/<script src="([^"]*src\/labs\.js\?v=\d+)"/)[1];
-      assert.equal(new URL(modulePath, page).href, new URL('src/labs.js?v=4', root).href);
+      assert.equal(new URL(modulePath, page).href, new URL('src/labs.js?v=5', root).href);
     },
   );
 }

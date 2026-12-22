@@ -47,7 +47,9 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 两人可以在一台设备上触摸演奏。点「开启体感」并允许相机后，浏览器从 jsDelivr 和 Google 加载 MediaPipe 与姿态模型，在本机识别一到两个人的动作。网页使用 [Three.js](sea/THREE-LICENSE.txt) 绘制海面，不支持 WebGL 时切换到轻量画面。
 
-公开版的「邀请朋友」使用实验性 WebRTC 直连。双方打开同一作品，分别选「邀请朋友」和「加入朋友」，私下交换邀请和回信码。连接码可能含网络地址。只同步演奏数据，切走会断开。没有中继服务，网络受限时可能连不上，仍可同屏演奏。
+**异地合奏**　点「邀请朋友」→「复制邀请链接」，把这条链接私发给朋友。朋友打开链接会自动进入同一个房间，轻触海面就能出声。试试你打鼓，朋友画弧，听听两个人会碰出哪五个音。无需同一个 Wi-Fi，也不用交换连接码。
+
+任何拿到链接的人都能加入，最多 6 台设备。房主请保持页面打开，刷新、关闭、切换到其他作品或点「结束房间」都会结束合奏。房间最长保留 2 小时。[中继服务](relay/)只转发演奏和同步数据，不传人声或画面。每台设备在本地发声，听到对方的时间受网络延迟影响。
 
 ## 在下一拍里，把一句变成一首
 
@@ -177,7 +179,9 @@ The browser can explore on opening. For a separate persistent agent, run `node a
 
 Two people can play on one screen. Optional motion tracking downloads MediaPipe and a pose model from jsDelivr and Google after camera permission. Frames stay on the device. The ocean uses [Three.js](sea/THREE-LICENSE.txt) with a canvas fallback.
 
-Experimental remote duets use a direct WebRTC data channel. Both players open the same page and privately exchange an invitation and a reply code. The codes can include network addresses. Only performance data crosses the channel. Switching projects disconnects the duet. There is no relay, so some networks cannot connect.
+**Play across networks.** Select **邀请朋友** (Invite friends) → **复制邀请链接** (Copy invitation link) and send it privately. Friends open the link to join automatically and tap the water once to enable sound. Try drumming while a friend draws an arc. Listen for the five notes you make together.
+
+Anyone with the link can join, up to six devices including the host. Keep the host's page open. Refreshing, closing, switching projects or choosing **结束房间** ends the room. Rooms expire after two hours. The [relay](relay/) forwards performance and timing data only. Voice and camera footage stay off the relay. Each device synthesizes sound locally, so a partner's notes can arrive a little later on slower connections.
 
 ### Sources / 取材出处
 

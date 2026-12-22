@@ -8,6 +8,9 @@
   const theme = (doc) => doc.querySelector('meta[name="theme-color"]');
   const panel = (url, label) => ({ url, label, scroll: 0 });
   const home = panel(location.href, nav.querySelector('[aria-current]').textContent);
+  // Switching projects leaves a live room. Never restore a departed room's
+  // invitation in the address bar when coming back through the tabs.
+  if (location.hash.startsWith('#room=')) home.url = location.href.split('#')[0];
   Object.assign(home, {
     doc: document,
     title: document.title,

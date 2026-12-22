@@ -420,11 +420,6 @@ dialog .primary {
   margin: 4px auto 0;
 }
 
-#duet {
-  font-size: 13px;
-  color: #add6d2;
-  margin-bottom: 0;
-}
 @media (hover: hover) {
   button:not(:disabled):hover {
     background: #c2edfe21;
@@ -792,8 +787,6 @@ body.ended #help {
 }
 #options button,
 #end,
-#joinFriend,
-#disconnect,
 #shelf button:not(.close),
 #downloads button {
   background: #071c30cb;
@@ -878,8 +871,6 @@ body.ended #help {
 
 #options button:hover,
 #end:hover,
-#joinFriend:hover,
-#disconnect:hover,
 #shelf button:not(.close):hover {
   background: #153a4a;
 }
@@ -1000,18 +991,104 @@ body.ended #help {
   box-shadow: inset 0 -2px currentColor;
   cursor: default;
 }
-#invitation p {
-  line-height: 1.65;
-  margin: 14px 0 18px;
+#invitation {
+  width: min(410px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 23px clamp(16px, 5vw, 28px) 16px;
+  background:
+    radial-gradient(ellipse at 30% 0, #1b766945, transparent 52%),
+    radial-gradient(ellipse at 75% 0, #64504738, transparent 44%), #071929;
+}
+#invitation[open] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+#invitation > :not(button),
+#retryInvite {
+  flex-basis: 100%;
+  min-width: 0;
+}
+#invitation .duet-mark {
+  height: 36px;
+  stroke-width: 1.3;
+  stroke: none;
+  filter: drop-shadow(0 0 6px #98ffea50);
+}
+#inviteTitle {
+  line-height: 1.3;
+}
+#inviteStatus {
+  margin: 0 0 6px;
+  color: #c4dfea;
+  text-wrap: balance;
+}
+#inviteStatus:empty {
+  display: none;
+}
+#inviteLink {
+  height: 46px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 0 13px;
+  background: #021020bd;
+  color: #c7edef;
+  text-overflow: ellipsis;
+  user-select: all;
+  -webkit-user-select: all;
+  touch-action: manipulation;
+  font:
+    14px ui-monospace,
+    Menlo,
+    monospace;
+}
+#inviteLink:focus {
+  text-overflow: clip;
 }
 #invitation button:not(.close) {
-  width: 100%;
-  height: 44px;
-  margin: 5px 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
 }
-#invitation #inviteNote {
+#copyInvite {
+  flex: 1 0 auto;
+}
+#shareInvite {
+  border: 1px solid #a4f6df66;
+  color: var(--mint);
+}
+#inviteNote {
   font-size: 12px;
-  margin: 14px 0 0;
+  line-height: 1.75;
+  margin: 5px 0;
+  text-wrap: pretty;
+  color: #aec5d6;
+}
+#closeRoom {
+  color: #ffcaac;
+}
+#invitation :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  #inviteLink {
+    font-size: 16px;
+  }
+}
+@media (max-height: 420px) {
+  #invitation .duet-mark {
+    display: none;
+  }
 }
 @media (max-width: 1000px) {
   header {

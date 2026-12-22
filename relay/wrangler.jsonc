@@ -1,0 +1,11 @@
+{
+  "name": "ripple-sea-rooms",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-02",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "SeaRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SeaRoom"] }]
+}

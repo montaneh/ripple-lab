@@ -45,7 +45,7 @@ async function pageBlob() {
     return res.text();
   };
   const copy = hosted
-    ? new DOMParser().parseFromString(await loadFile('index.html?v=4'), 'text/html').documentElement
+    ? new DOMParser().parseFromString(await loadFile('index.html?v=5'), 'text/html').documentElement
     : document.documentElement.cloneNode(true);
   const get = (id) => copy.querySelector('#' + id);
   if (hosted) {
