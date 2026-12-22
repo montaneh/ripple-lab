@@ -45,11 +45,11 @@ async function pageBlob() {
     return res.text();
   };
   const copy = hosted
-    ? new DOMParser().parseFromString(await loadFile('index.html'), 'text/html').documentElement
+    ? new DOMParser().parseFromString(await loadFile('index.html?v=4'), 'text/html').documentElement
     : document.documentElement.cloneNode(true);
   const get = (id) => copy.querySelector('#' + id);
   if (hosted) {
-    copy.querySelector('script[src="../src/labs.js"]')?.remove();
+    copy.querySelector('script[src^="../src/labs.js"]')?.remove();
     const link = copy.querySelector('link[rel=stylesheet]'),
       css = document.createElement('style');
     css.textContent = await loadFile(link.getAttribute('href'));

@@ -32,8 +32,8 @@ for (const [i, path] of routes.entries()) {
           assert.equal(new URL(href, page).href, new URL(routes[idx], root).href);
         }
       });
-      const modulePath = html.match(/<script src="([^"]*src\/labs\.js)"/)[1];
-      assert.equal(new URL(modulePath, page).href, new URL('src/labs.js', root).href);
+      const modulePath = html.match(/<script src="([^"]*src\/labs\.js\?v=\d+)"/)[1];
+      assert.equal(new URL(modulePath, page).href, new URL('src/labs.js?v=4', root).href);
     },
   );
 }

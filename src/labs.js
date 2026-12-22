@@ -2,6 +2,7 @@
 // in place and mount the others on demand in the same browser tab.
 (() => {
   if (!/^https?:$/.test(location.protocol) || window.frameElement?.hasAttribute('data-lab')) return;
+  const revision = new URL(document.currentScript.src).searchParams.get('v');
   const nav = document.querySelector('nav[data-labs]');
   if (!nav) return;
   const theme = (doc) => doc.querySelector('meta[name="theme-color"]');
@@ -39,7 +40,11 @@
     frame.setAttribute('data-lab', '');
     // Let the canvas engines measure their real viewport during setup.
     frame.style.visibility = 'hidden';
-    frame.src = view.url;
+    // The host and its panels must use the same set of links even when an
+    // older deployment is still cached. Public URLs stay clean in history.
+    const url = new URL(view.url);
+    if (revision) url.searchParams.set('labs', revision);
+    frame.src = url.href;
     view.frame = frame;
     return new Promise((resolve, reject) => {
       frame.onload = () => {
