@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030c1e" />
+    <title>声音之海 · 自由探索</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./bed.mp3" as="fetch" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="modulepreload" href="./three.module.js" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="sea"
+        aria-label="左右移动视角。合奏时，在海面划动奏出旋律，轻点踩出鼓点。"
+      ></canvas>
+      <div class="veil"></div>
+      <header>
+        <div class="brand">
+          <svg
+            class="logo"
+            viewBox="0 0 56 56"
+            fill="none"
+            stroke-linecap="round"
+            stroke-width="1.7"
+          >
+            <circle cx="28" cy="28" r="26" stroke="#d7fff7" opacity=".38" stroke-width=".8" />
+            <circle cx="28" cy="21" r="6.1" fill="#ffda9e" />
+            <path
+              d="M5 30 Q15 19 28 29 T51 28 M8 35 Q18 25 28 34 T48 33 M14 39 Q20 34 28 39 T42 39"
+              stroke="currentColor"
+            />
+          </svg>
+          <div>
+            <h1>声音之海</h1>
+            <small>FREE PLAY</small>
+          </div>
+        </div>
+        <nav aria-label="实验室" data-labs>
+          <a href="../">自由实验</a>
+          <a href="../next/">下一拍</a>
+          <a href="../agent/">汐 · 声音伙伴</a>
+          <span aria-current="page">声音之海</span>
+        </nav>
+        <nav class="actions" aria-label="演奏工具">
+          <button id="mute" class="circle" aria-label="静音" title="静音">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path id="vol" d="M16 8q3 4 0 8m3-11q5 7 0 14" />
+            </svg>
+          </button>
+          <button id="full" class="circle" aria-label="全屏" title="全屏">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
+          </button>
+          <button id="camera" hidden>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="2" />
+              <path d="m3 7 9 4 9-4M12 11v4m-5 6 5-6 5 6" /></svg
+            ><span>开启体感</span>
+          </button>
+          <button id="invite">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="3.4" />
+              <path d="M2 20v-1a7 6 0 0 1 14 0v1M19 6v8m-4-4h8" /></svg
+            ><span id="inviteLabel">邀请</span><span class="long">朋友</span>
+          </button>
+        </nav>
+      </header>
+      <div id="meta">
+        <span id="crew">正在连接</span><span id="pose" hidden></span
+        ><span id="mode" hidden>轻量画面</span>
+      </div>
+      <div id="notice" role="status" hidden></div>
+
+      <section id="deck" aria-label="合奏控制">
+        <div id="options">
+          <button id="bare" aria-pressed="false" hidden><i></i>只听动作</button>
+          <button id="pin" hidden>☆　留住这句</button>
+          <button id="loose" hidden>恢复自由变化</button>
+        </div>
+        <p id="help">一个人也能试。先轻点水面，再在空中画一道弧。</p>
+        <div class="rack">
+          <div id="pads">
+            <button data-key="hand" class="pad">
+              <svg viewBox="0 0 36 36">
+                <path d="M4 25C5 14 12 5 18 11c7 8-18 15-3 13 7-1 11-7 16-6m-5-9v6m-3-3h6" />
+                <circle cx="30" cy="23" r="1.7" />
+              </svg>
+              <span>挥手 · 旋律<small>拖动海面</small></span>
+            </button>
+            <button data-key="body" class="pad">
+              <svg viewBox="0 0 36 36">
+                <path d="M4 16q7-10 14 0t14 0M4 23q7-10 14 0t14 0" />
+                <path d="M18 6v4m-2-2h4" />
+              </svg>
+              <span>摇摆 · 和声<small>左右方向键</small></span>
+            </button>
+            <button data-key="foot" class="pad">
+              <svg viewBox="0 0 36 36">
+                <path d="m18 5 0 11m-4-4 4 4 4-4" />
+                <ellipse cx="18" cy="21" rx="8" ry="3" />
+                <path d="M9 17C1 20 1 28 18 28s17-8 9-11" />
+              </svg>
+              <span>踏步 · 鼓点<small>轻点或空格</small></span>
+            </button>
+          </div>
+          <div id="controls">
+            <button id="begin" class="primary" disabled>
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M6 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7Z"
+                  fill="currentColor"
+                /></svg
+              ><span>自由探索</span>
+            </button>
+            <button id="end" hidden>
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="6"
+                  y="6"
+                  width="12"
+                  height="12"
+                  fill="currentColor"
+                  stroke="none"
+                  rx="2"
+                /></svg
+              >收尾
+            </button>
+            <button id="replay" hidden>回放</button>
+            <button id="save" hidden>
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg>保存音乐
+            </button>
+          </div>
+        </div>
+        <div id="bottom">
+          <button id="library">
+            <svg viewBox="0 0 24 24"><path d="M3 6v14M7 3v17m5-14v14m5-15 4 14" /></svg
+            >收藏的乐句</button
+          ><span id="duration">自由合奏</span><button id="example">听一次相遇　↗</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="invitation">
+      <button class="close" aria-label="关闭">×</button>
+      <h2>一起进入这片海</h2>
+      <p id="duet">两个人可以共用这片海面，也可以各自打开声音之海，交换连接码合奏。</p>
+      <button class="primary" id="apart">邀请朋友</button>
+      <button id="joinFriend">加入朋友</button>
+      <button id="disconnect" hidden>断开合奏</button>
+      <p id="inviteNote">只同步音符和动作数据。切换到其他作品时，合奏会收尾并断开连接。</p>
+    </dialog>
+    <dialog id="permission">
+      <button class="close" aria-label="关闭">×</button>
+      <h2>让身体演奏</h2>
+      <p>让镜头看见一人或两人的全身。挥手奏旋律，左右摆动身体改变和声，抬脚再落下打出鼓点。</p>
+      <p>
+        首次开启会从 jsDelivr 和 Google
+        加载识别工具与模型。画面只在本机处理，不录影、不收音。房间里会同步音符、动作位置和力度。切到后台或点「关闭体感」就会停止使用相机。
+      </p>
+      <button id="allow" class="primary">开启相机</button>
+    </dialog>
+    <dialog id="shelf">
+      <button class="close" aria-label="关闭">×</button>
+      <h2>收藏的乐句</h2>
+      <p id="libraryIntro">
+        演奏时按「留住这句」，这里会记住音色、节奏和旋律走向。换个动作，它也会跟着你变。
+      </p>
+      <div id="choose"></div>
+      <div id="list"></div>
+    </dialog>
+    <dialog id="parts">
+      <button class="close" aria-label="关闭">×</button>
+      <h2>保存这场合奏</h2>
+      <p>长时间演奏会分为连续几段，方便逐段保存。</p>
+      <div id="downloads"></div>
+    </dialog>
+    <script src="../src/labs.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

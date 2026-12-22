@@ -5,13 +5,13 @@ const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 
 const root = new URL('https://example.org/ripple-lab/');
-const routes = ['', 'next/', 'agent/'];
-const labels = ['自由实验', '下一拍', '汐 · 声音伙伴'];
+const routes = ['', 'next/', 'agent/', 'sea/'];
+const labels = ['自由实验', '下一拍', '汐 · 声音伙伴', '声音之海'];
 const read = (file) => readFileSync(resolve(__dirname, '..', file), 'utf8');
 
 for (const [i, path] of routes.entries()) {
   test(
-    labels[i] + ' links to both sibling instruments in the same tab under a project subpath',
+    labels[i] + ' links to all sibling instruments in the same tab under a project subpath',
     () => {
       const html = read(path + 'index.html');
       const nav = html.match(/<nav[^>]*data-labs[^>]*>([\s\S]*?)<\/nav>/)[1];

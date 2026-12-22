@@ -850,3 +850,15 @@ dialog p {
     transition: none !important;
   }
 }
+
+@media (max-width: 480px) {
+  nav {
+    gap: clamp(10px, calc((100vw - 298px) / 3), 24px);
+  }
+}
+@media (max-width: 350px) {
+  nav {
+    font-size: 12px;
+    justify-content: space-between;
+  }
+}

@@ -1276,7 +1276,7 @@ fieldset input[type='checkbox'] {
     gap: 18px;
   }
 }
-@media (max-width: 710px) {
+@media (max-width: 845px) {
   .mast {
     height: auto;
     flex-wrap: wrap;
@@ -1304,5 +1304,17 @@ fieldset input[type='checkbox'] {
   }
   .brand {
     gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  [data-labs] {
+    gap: clamp(10px, calc((100vw - 298px) / 3), 24px);
+  }
+}
+@media (max-width: 350px) {
+  [data-labs] {
+    font-size: 12px;
+    justify-content: space-between;
   }
 }

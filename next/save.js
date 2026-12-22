@@ -86,6 +86,7 @@ async function pageBlob() {
   get('toast').className = '';
   get('home').href = 'https://montaneh.github.io/ripple-lab/';
   get('tideAgent').href = 'https://montaneh.github.io/ripple-lab/agent/';
+  get('seaLab').href = 'https://montaneh.github.io/ripple-lab/sea/';
   get('seed').textContent = JSON.stringify({ key: Date.now().toString(36), ...project() })
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e');

@@ -2,7 +2,7 @@
 
 **两根手指碰了两次水面，第三个声音从哪里来？**
 
-[自由实验 · Instrument Lab](https://montaneh.github.io/ripple-lab/)　 /　 [下一拍 · Next Beat](https://montaneh.github.io/ripple-lab/next/)　 /　 [汐 · 声音伙伴](https://montaneh.github.io/ripple-lab/agent/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
+[自由实验 · Instrument Lab](https://montaneh.github.io/ripple-lab/)　 /　 [下一拍 · Next Beat](https://montaneh.github.io/ripple-lab/next/)　 /　 [汐 · 声音伙伴](https://montaneh.github.io/ripple-lab/agent/)　 /　 [声音之海 · Sea of Sound](https://montaneh.github.io/ripple-lab/sea/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
 
 [![Ripple Lab 的涟漪琴工作台，水面上的两圈波相遇，右侧可以定义动作如何改变声音](docs/workbench.jpg)](https://montaneh.github.io/ripple-lab/)
 
@@ -22,7 +22,7 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 **[下一拍 · 合奏成曲](https://montaneh.github.io/ripple-lab/next/)**　也可以让乐器先开口。点「它先弹」，等到某一声让你想接下去，按 `A S K L` 或划过四颗水珠。停一会儿，听它怎么回答。想跟着跳，就点「编成一首」。
 
-用顶部的「自由实验」「下一拍」「汐 · 声音伙伴」在同一浏览器标签页里切换。切走时演奏停止，切回来可以继续编辑。刷新或关闭页面前，请保存作品并导出需要保留的人声。
+用顶部的「自由实验」「下一拍」「汐 · 声音伙伴」「声音之海」在同一浏览器标签页里切换。切走时演奏停止，切回来可以继续编辑。刷新或关闭页面前，请保存作品并导出需要保留的人声。
 
 两边的作品各自保存。只有录完手势再点「把前两小节带去『下一拍』合奏」，才会新开一份副本。链接片段里只有前 4.8 秒内最多 24 次落音的相对时间、位置分区和力度。原来的作品仍在原标签页。
 
@@ -38,6 +38,16 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 - **记住共同创作**　你点的喜欢、手势和习惯的间隔另存。可在「我们的默契」里给它听一段声音。本机只提取前 24 秒的特征，不上传文件。分享链接包含这次的来源、参数和偏好快照，不带个人合奏。想保留合奏，请导出 WAV。
 
 普通网页在打开时检查距上轮是否已过六小时。网页与独立运行的本机 Agent 分开保存记忆。关闭网页不会启动后台任务。断网时仍可演奏已经载入的来信。
+
+## 声音之海 · 自由探索
+
+[走进声音之海](https://montaneh.github.io/ripple-lab/sea/)。轻点一下海面打出鼓点，再拖出一条弧线。脚步和挥手相遇，会多出一串沿着弧线生长的音符。按左右方向键或点「摇摆」加入和声。也可以先「听一次相遇」。
+
+点「留住这句」收藏相遇时的节奏和音色，再画一条不一样的弧线。点「只听动作」可以关掉《下一拍》的伴奏。切到其他作品会自动收尾，回来后可回放或导出立体声 WAV。请在刷新或关闭网页前保存。收藏只留在当前浏览器。
+
+两人可以在一台设备上触摸演奏。点「开启体感」并允许相机后，浏览器从 jsDelivr 和 Google 加载 MediaPipe 与姿态模型，在本机识别一到两个人的动作。网页使用 [Three.js](sea/THREE-LICENSE.txt) 绘制海面，不支持 WebGL 时切换到轻量画面。
+
+公开版的「邀请朋友」使用实验性 WebRTC 直连。双方打开同一作品，分别选「邀请朋友」和「加入朋友」，私下交换邀请和回信码。连接码可能含网络地址。只同步演奏数据，切走会断开。没有中继服务，网络受限时可能连不上，仍可同屏演奏。
 
 ## 在下一拍里，把一句变成一首
 
@@ -141,7 +151,7 @@ Ripple Lab is a playable workbench for inventing touch instruments. Tap two poin
 
 ### Two ways to play
 
-Use the top navigation to switch between **[Instrument Lab](https://montaneh.github.io/ripple-lab/)**, **[Next Beat](https://montaneh.github.io/ripple-lab/next/)** and **[Tide](https://montaneh.github.io/ripple-lab/agent/)** in one browser tab. Switching stops playback and keeps each session available. Save your work and export vocals before refreshing or closing the tab.
+Use the top navigation to switch between **[Instrument Lab](https://montaneh.github.io/ripple-lab/)**, **[Next Beat](https://montaneh.github.io/ripple-lab/next/)**, **[Tide](https://montaneh.github.io/ripple-lab/agent/)** and **[Sea of Sound](https://montaneh.github.io/ripple-lab/sea/)** in one browser tab. Switching stops playback and keeps each session available. Save your work and export vocals before refreshing or closing the tab.
 
 To bring a gesture across, use the optional link below a recording. It carries up to 24 strikes from the first 4.8 seconds as relative times, lanes and intensities in the URL fragment. Each transfer creates a separate copy.
 
@@ -160,6 +170,14 @@ A small on-device model learns note transitions, timing and timbre preferences. 
 Tide picks a public source, turns 16 measurements or amplitude windows into musical gestures, and renders 16 short studies. Its selection considers the sound of the actual previews, its evolving preferences, the source contour and the difference from recent works. It can decline to send a letter. Each selected piece updates its preferences and becomes a 19.2-second invitation. The listening model is intentionally small and inspectable. Personal favorites, timing and duets are held separately in the browser.
 
 The browser can explore on opening. For a separate persistent agent, run `node agent/explore.cjs --daily` locally with Node.js 20+ and an optional scheduler. A new letter returns a WAV path and playable link. The command does not send messages. Browser and local runner memories are independent. The invitation carries a snapshot, and the browser never sends your performance back.
+
+### Sea of Sound · Free play
+
+[Enter Sea of Sound](https://montaneh.github.io/ripple-lab/sea/). Tap the water for a drumbeat, then draw an arc for a melody. Their encounter produces a five-note phrase. Save the phrase with **留住这句** and change its shape with another gesture. Use **只听动作** to mute the accompaniment. Switching projects ends the take and keeps it ready for replay and WAV export until you refresh or close the page.
+
+Two people can play on one screen. Optional motion tracking downloads MediaPipe and a pose model from jsDelivr and Google after camera permission. Frames stay on the device. The ocean uses [Three.js](sea/THREE-LICENSE.txt) with a canvas fallback.
+
+Experimental remote duets use a direct WebRTC data channel. Both players open the same page and privately exchange an invitation and a reply code. The codes can include network addresses. Only performance data crosses the channel. Switching projects disconnects the duet. There is no relay, so some networks cannot connect.
 
 ### Sources / 取材出处
 

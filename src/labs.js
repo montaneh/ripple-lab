@@ -1,5 +1,5 @@
 // Each instrument owns its document, audio graph and draft. Keep the first one
-// in place and mount the other two on demand in the same browser tab.
+// in place and mount the others on demand in the same browser tab.
 (() => {
   if (!/^https?:$/.test(location.protocol) || window.frameElement?.hasAttribute('data-lab')) return;
   const nav = document.querySelector('nav[data-labs]');
@@ -58,7 +58,7 @@
       document.body.append(frame);
     });
   }
-  async function show(view, push) {
+  async function show(view, push, keyboard = false) {
     requested = view;
     if (view === current) return;
     if (!view.doc) {
@@ -87,9 +87,11 @@
     theme(document).content = view.color;
     to.defaultView.scrollTo(0, view.scroll);
     to.defaultView.focus();
-    const heading = to.querySelector('nav[data-labs] [aria-current]');
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    if (keyboard) {
+      const heading = to.querySelector('nav[data-labs] [aria-current]');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
   }
   function navigate(e) {
     const a = e.target.closest('nav[data-labs] a, header a.logo');
@@ -107,7 +109,7 @@
     if (!view || a.origin !== location.origin) return;
     e.preventDefault();
     a.setAttribute('aria-busy', 'true');
-    show(view, true).finally(() => a.removeAttribute('aria-busy'));
+    show(view, true, e.detail === 0).finally(() => a.removeAttribute('aria-busy'));
   }
   document.addEventListener('click', navigate);
   // Keyboard events on the host must never play its hidden instrument.
