@@ -1,0 +1,61 @@
+# Ripple Lab · 涟漪实验室
+
+**两根手指碰了两次水面，第三个声音从哪里来？**
+
+[打开工作台 · Play in your browser](https://montaneh.github.io/ripple-lab/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)
+
+[![Ripple Lab 的涟漪琴工作台，水面上的两圈波相遇，右侧可以定义动作如何改变声音](docs/workbench.jpg)](https://montaneh.github.io/ripple-lab/)
+
+Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，再把声音的规则一点点改成自己的。录下一笔，听它穿过水面、琴弦和几组不同的节拍。
+
+## 第一件作品，试着写一场雨
+
+1. 点两下水面，让两个落点隔开一点。听完两声水滴，留意波纹相遇时多出来的那一声。鼠标可以开启「模拟双指」。
+2. 点「录制」，用手指画一条慢慢加速的弧线。抬手，等一秒，点「停止」。打开循环，播放这段动作。
+3. 点 A/B 旁的复制按钮，把 A 留在原处。进入 B，将音高从「上下位置」改成「滑动速度」。切回 A，再听一次。现在你在用高度作曲，还是用时间作曲？
+4. 把 B 换成光弦，换成云雾音色。喜欢这件乐器，就把链接给朋友。让对方用自己的手势完成另一场雨。
+
+## 三件乐器，一份手势谱
+
+| 乐器 | 怎么玩 | 可以改变什么 |
+| --- | --- | --- |
+| 涟漪琴 · Ripple | 轻触、拖动、让不同落点的波前相遇 | 调整波速，让「第三声」提早或推迟。关闭和声，听原本的节奏 |
+| 光弦 · Strings | 横向拨弦，快速扫过一组弦 | 选 7、11 或 16 根弦。改变高度，听明亮度发生变化 |
+| 轨道 · Orbit | 按住多个位置，每个触点维持自己的脉冲 | 改变速度，左右移动手指，听不同时值的脉冲重合、散开 |
+
+四种合成音色为水滴、玻璃、木质、云雾。可以让位置、距离或滑动速度分别影响音高和明亮度。五声和小调会把音高吸附到音阶上。自由模式保留连续的音高取值，每次触发时读一次。
+
+触屏支持最多五指，单指或鼠标可镜像成两个触点。键盘 `A S D F G H J K L` 可演奏，空格控制播放，Esc 退出放大。手机上把页面往下滑，就能看到声音设计区。
+
+## 带走什么
+
+| 方式 | 得到的内容 |
+| --- | --- |
+| 分享乐器 | 一个含当前声音规则的链接。接收者用自己的手演奏，或先听示范 |
+| 保存作品 | 当前浏览器里的快照，包括手势、A/B 两组规则和作品名 |
+| 下载 JSON | 可交换的作品文件。在另一台设备的作品夹里导入，继续编辑 |
+| 导出 WAV | 当前规则演奏的一个片段和自然余音，44.1 kHz、16 位、立体声，受音量设置影响 |
+
+单段录制上限 30 秒，首次触碰开始计时。直接演奏不会自动替换录音。清理浏览器数据会影响作品夹，重要作品请另存 JSON。工作台在设备上计算声音，无需登录、麦克风或采样包。分享链接只编码当前规则，任何拿到链接的人都能查看和使用它。
+
+## 本地运行
+
+可直接打开 `index.html`。为获得稳定的本地存储行为，也可以用静态服务器运行。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+打开 [本地工作台](http://127.0.0.1:8000/)。首次点击或按键后才会启动音频。现代浏览器需要支持 Web Audio 和 Pointer Events。水面优先使用 WebGL，无法使用时会切换到 Canvas 2D。
+
+使用 Node.js 20 或更高版本运行规则测试。
+
+```sh
+node --test tests/engine.test.cjs
+```
+
+## English
+
+Ripple Lab is a playable workbench for inventing touch instruments. Tap two points and listen for the note that arrives when their waves meet. Record a gesture once, then hear the same motion pluck strings or drive overlapping clocks. Map position, radius or speed to pitch and brightness. Switch between A and B to hear what changed.
+
+[Play Ripple Lab](https://montaneh.github.io/ripple-lab/) in a modern browser. The interface is in Chinese. Look for **录制** to record, **分享乐器** to share a playable patch, **保存作品** to keep both patches and the gesture, and **导出 WAV** to render stereo audio. The project runs locally without an account or a build step.
