@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5ef" />
+    <title>Ripple Lab · 涟漪实验室</title>
+    <meta
+      name="description"
+      content="让触碰、距离和运动变成声音。用涟漪、光弦和轨道设计一件属于你的乐器，录制手势，带走声音。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <img src="mark.svg" width="44" height="44" alt="" /><strong>Ripple Lab</strong
+          ><span>声音交互实验室</span>
+        </div>
+        <div class="tools">
+          <div class="volume">
+            <button id="mute" title="静音" aria-label="静音" data-i="volume"></button
+            ><input id="volume" aria-label="音量" type="range" value="68" min="0" max="100" />
+          </div>
+          <button id="help" aria-label="实验指南" title="实验指南" data-i="help"></button>
+          <button id="library" title="作品夹" aria-label="作品夹" data-i="folder">
+            <span>作品夹</span>
+          </button>
+          <button id="save" data-i="save" class="solid">保存<span>作品</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="deck">
+        <nav class="row switches" aria-label="演奏方式">
+          <div id="modes" class="row">
+            <button data-mode="ripple" data-i="ripple">涟漪琴</button>
+            <button data-mode="strings" data-i="strings">光弦</button>
+            <button data-mode="orbit" data-i="orbit">轨道</button>
+          </div>
+          <div class="row guides">
+            <button id="guide" data-i="book">实验指南</button
+            ><button id="share" aria-label="分享乐器" title="分享乐器" data-i="share">
+              <span>分享乐器</span>
+            </button>
+          </div>
+        </nav>
+        <div id="panel">
+          <canvas id="water" aria-hidden="true"></canvas>
+          <canvas
+            id="surface"
+            tabindex="0"
+            aria-label="演奏区，触碰、拖动或用键盘 A S D F G H J K L 演奏"
+          ></canvas>
+          <div class="hud">
+            <div class="scene">
+              <div class="mono" id="scene"></div>
+              <h1 id="title"></h1>
+              <p id="hint"></p>
+            </div>
+            <div class="overlayTools row">
+              <button id="pair" data-i="pair" aria-pressed="false" title="模拟双指">
+                <span>模拟双指</span>
+              </button>
+              <button
+                id="expand"
+                data-i="expand"
+                aria-label="放大演奏区"
+                title="放大演奏区"
+              ></button>
+            </div>
+            <div class="bottom row">
+              <div class="meter row">
+                <canvas id="meter" width="150" height="48"></canvas
+                ><span id="pitchValue" class="mono">— Hz</span>
+              </div>
+              <div id="readout" class="mono">X &nbsp;— &nbsp;&nbsp; Y &nbsp;—</div>
+            </div>
+          </div>
+        </div>
+        <section class="tape" aria-label="手势录音">
+          <div class="row tapeHead">
+            <div class="row">
+              <i id="led"></i><b id="take">示范手势</b
+              ><button id="undo" data-i="undo" hidden>撤销录制</button>
+            </div>
+            <div class="row">
+              <span class="mono" id="time"></span
+              ><button id="export" data-i="download">导出 WAV</button>
+            </div>
+          </div>
+          <div class="row transport">
+            <button id="record" title="录制手势" aria-label="录制手势">
+              <i></i><span>录制</span>
+            </button>
+            <button id="play" class="solid" data-i="play" title="播放" aria-label="播放"></button>
+            <button
+              id="loop"
+              data-i="loop"
+              aria-pressed="false"
+              title="循环播放"
+              aria-label="循环播放"
+            ></button>
+            <div class="track">
+              <canvas id="timeline" width="1400" height="110"></canvas><i id="cursor"></i>
+            </div>
+          </div>
+        </section>
+      </section>
+      <aside>
+        <div class="rules row">
+          <h2>声音设计</h2>
+          <div class="row">
+            <div id="versions" class="seg" aria-label="对照两套规则">
+              <button data-slot="0">A</button><button data-slot="1">B</button>
+            </div>
+            <button
+              id="copy"
+              data-i="copy"
+              aria-label="复制当前规则到另一组"
+              title="复制当前规则到另一组"
+            ></button>
+            <button
+              id="reset"
+              data-i="reset"
+              title="恢复当前乐器的默认设置"
+              aria-label="恢复默认设置"
+            ></button>
+          </div>
+        </div>
+        <div class="chunk sound">
+          <div class="sectionTitle"><b>音色</b><small>TIMBRE</small></div>
+          <div id="voices">
+            <button data-voice="water">水滴</button><button data-voice="glass">玻璃</button
+            ><button data-voice="wood">木质</button><button data-voice="cloud">云雾</button>
+          </div>
+          <div class="row scale">
+            <label>音阶</label>
+            <div id="scales" class="seg">
+              <button data-scale="penta">五声</button><button data-scale="minor">小调</button
+              ><button data-scale="free">自由</button>
+            </div>
+          </div>
+        </div>
+        <div class="chunk routing">
+          <div class="sectionTitle"><b>动作映射</b><small>MAPPING</small></div>
+          <div id="maps"></div>
+          <div class="row extra" id="harmonyRow">
+            <label for="harmony">相遇时产生和声</label
+            ><button role="switch" id="harmony" aria-label="相遇时产生和声"></button>
+          </div>
+          <div class="row extra" id="countRow" hidden>
+            <label>弦数</label>
+            <div class="seg" id="counts">
+              <button data-count="7">7</button><button data-count="11">11</button
+              ><button data-count="16">16</button>
+            </div>
+          </div>
+          <div class="row extra" id="orbitRow" hidden><span>由左到右，脉冲逐渐加快</span></div>
+        </div>
+        <div class="chunk response">
+          <div class="sectionTitle"><b>声音调节</b><small>RESPONSE</small></div>
+          <div id="sliders"></div>
+        </div>
+      </aside>
+    </main>
+    <footer class="wrap row">
+      <span><i></i>本机合成 · 作品保存在当前浏览器</span
+      ><a href="https://github.com/montaneh/ripple-lab" target="_blank" rel="noopener" class="mono"
+        >RIPPLE LAB &nbsp; / &nbsp; GITHUB ↗</a
+      >
+    </footer>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="row modalTop">
+        <h2 id="modalTitle"></h2>
+        <button id="close" data-i="close" aria-label="关闭"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <input type="file" id="import" hidden accept=".json,application/json" />
+    <div id="toast" role="status"></div>
+    <script src="src/engine.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/visuals.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/player.js"></script>
+  </body>
+</html>
