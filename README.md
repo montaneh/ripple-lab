@@ -2,7 +2,7 @@
 
 **两根手指碰了两次水面，第三个声音从哪里来？**
 
-[打开工作台 · Play in your browser](https://montaneh.github.io/ripple-lab/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
+[自由实验 · Instrument Lab](https://montaneh.github.io/ripple-lab/)　 /　 [下一拍 · Next Beat](https://montaneh.github.io/ripple-lab/next/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
 
 [![Ripple Lab 的涟漪琴工作台，水面上的两圈波相遇，右侧可以定义动作如何改变声音](docs/workbench.jpg)](https://montaneh.github.io/ripple-lab/)
 
@@ -15,6 +15,27 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 我也希望这件乐器能和我一样，不断地学习和探索这个世界，慢慢拥有自己的审美和创造力。等我们有了默契，它偶尔会打破我们已经习惯的演奏方式，主动奏出一些我从未听过、甚至从未想象过的声音。
 
 **有时候，我想跟着它弹。** 也许它先奏出的那一声，会让我突然有了灵感，忍不住用一个从没试过的动作去回应，听听我们还能用声音表达什么。
+
+## 两种玩法，各自都能开始
+
+**[自由实验](https://montaneh.github.io/ripple-lab/)**　从一滴水开始，决定手势和声音之间的规则。原来的涟漪琴、光弦、轨道、A/B 对照、手势录制和作品夹都在这里。想在一声水滴里待多久都可以。
+
+**[下一拍 · 合奏成曲](https://montaneh.github.io/ripple-lab/next/)**　也可以让乐器先开口。点「它先弹」，等到某一声让你想接下去，按 `A S K L` 或划过四颗水珠。停一会儿，听它怎么回答。想跟着跳，就点「编成一首」。
+
+两边的作品各自保存。只有录完手势再点「把前两小节带去『下一拍』合奏」，才会新开一份副本。链接片段里只有前 4.8 秒内最多 24 次落音的相对时间、位置分区和力度。原来的作品仍在原标签页。
+
+## 在下一拍里，把一句变成一首
+
+- **合奏**　乐器会模仿、变奏，也可以安静下来。两个人可以共用一台键盘，第二个人用 `Z X C V`。两手的音碰在一起时，会多出一层泛音。
+- **声音实验**　调节明亮度和打破习惯的概率，或选一段身边的声音。前 30 秒里的强弱和明亮度会影响它弹出的新乐句。动作、吹气和 MIDI 都是可选输入。
+- **编成一首**　把刚才的演奏和乐器的回答编成 24 小节。试着听出旋律在留白后怎样回来。点「撤销」可以回到编曲前。
+- **起舞**　让这首曲子循环，跟着四拍动起来。想用身体演奏时，再点「用动作演奏」。镜头会把画面四个区域的变化转成音符。
+- **填词跟唱**　每两小节一句，支持粘贴多行、单句循环。戴上耳机，点「录人声」，数完四拍再唱。人声只留在当前页面，离开前请导出 WAV。
+- **音游**　曲子中的落音变成四轨关卡，点中下落的水滴。带菱形的水滴来自合奏，密集处会留出手指移动的时间。
+
+「下一拍」在浏览器里实时合成声音。它会学习最近一两个音之后你常弹什么、习惯停多久、喜欢哪些音色。变奏时有时会反过来尝试不常出现的走向。可以在「声音实验」中关闭学习或清除记录。这是本地统计模型，探索范围仍受四个音区和合成规则限制。它不会自行上网采集声音。
+
+麦克风、摄像头和 MIDI 仅在主动选择对应功能时申请，需浏览器和设备支持，建议用 HTTPS 或 localhost。音视频在本机处理。可导出带人声的立体声 WAV、同步歌词 LRC，或把乐谱、歌词和关卡打包成离线网页。网页不含人声、原始录音或学习记录。
 
 ## 第一件作品，试着写一场雨
 
@@ -50,7 +71,7 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 未来它可以逐渐支持自定义声音生成规则、身体动作与呼吸输入、AI 辅助声音探索、多人感知共创，甚至脑机接口实验。
 
-这些想法还在探索中。我想从五个问题开始。
+「下一拍」已经能用动作、吹气和本地学习做一些小实验。接下来我想继续追问。
 
 - **自定义声音生成规则**　能不能亲手画一条曲线，决定手指滑到多快时，一滴水声会变成一场雨？
 - **身体动作与呼吸输入**　能不能用一次呼气决定声音延续多久，用身体重心的转移改变音色？
@@ -71,7 +92,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 使用 Node.js 20 或更高版本运行规则测试。
 
 ```sh
-node --test tests/engine.test.cjs
+node --test tests/*.test.cjs
 ```
 
 ## English
@@ -89,6 +110,18 @@ I hope this instrument will keep learning and exploring the world alongside me, 
 Ripple Lab is a playable workbench for inventing touch instruments. Tap two points and listen for the note that arrives when their waves meet. Record a gesture once, then hear the same motion pluck strings or drive overlapping clocks. Map position, radius or speed to pitch and brightness. Switch between A and B to hear what changed.
 
 [Play Ripple Lab](https://montaneh.github.io/ripple-lab/) in a modern browser. The interface is in Chinese. Look for **录制** to record, **分享乐器** to share a playable patch, **保存作品** to keep both patches and the gesture, and **导出 WAV** to render stereo audio. The project runs locally without an account or a build step.
+
+### Two ways to play
+
+**[Instrument Lab](https://montaneh.github.io/ripple-lab/)** remains the original free-form workbench. **[Next Beat](https://montaneh.github.io/ripple-lab/next/)** opens separately. To bring a gesture across, use the optional link below a recording. It carries up to 24 strikes from the first 4.8 seconds as relative times, lanes and intensities in the URL fragment. Each transfer creates a separate copy.
+
+1. Press **它先弹** to hear the instrument start a phrase. Answer on the four droplets or press `A S K L`. A second player can use `Z X C V`. Leave space for a reply.
+2. Open **声音实验** to adjust brightness and the chance of a surprise. Try a local sound file to shape a new phrase with its dynamics and brightness. Motion, breath sounds and MIDI are optional inputs.
+3. Choose **编成一首** to arrange both parts into 24 bars. **起舞** loops the music for dancing. **用动作演奏** turns movement in four camera zones into notes.
+4. Use **填词跟唱** for two bars per lyric line. Put on headphones and choose **录人声** for a four-beat count-in. **音游** turns the same score into a playable four-lane rhythm game.
+5. Choose **导出作品** for a stereo WAV mix, timed LRC lyrics or a playable offline HTML file. Recorded vocals live only in the current tab. Save the WAV before leaving. The HTML includes the score, lyrics and game, and excludes vocals, source recordings and learning history.
+
+A small on-device model learns note transitions, timing and timbre preferences. Sometimes it explores less likely continuations. You can disable learning or clear its history in **声音实验**. Its current musical vocabulary is limited. It does not browse the internet or collect sounds in the background. Audio and camera data stay on the device. Optional inputs require a compatible browser, HTTPS or localhost and explicit permission where applicable.
 
 ### Future explorations
 

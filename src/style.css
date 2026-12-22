@@ -137,6 +137,51 @@ footer,
   padding-left: 18px;
   border-left: 1px solid #c9cec7;
 }
+#nextBeat {
+  min-height: 40px;
+  gap: 10px;
+  padding: 0 14px;
+  background: linear-gradient(105deg, #d8f3e5, #e2f4f6);
+  border: 1px solid #aed8cc;
+  border-radius: 22px;
+  color: #006659;
+  text-decoration: none;
+  white-space: nowrap;
+  outline-offset: 3px;
+  transition: border-color 0.15s;
+}
+#nextBeat:hover {
+  border-color: var(--aqua);
+}
+.labs {
+  gap: 14px;
+  color: #34504a;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.labs span {
+  font-weight: 600;
+}
+.labs span::before {
+  content: '';
+  display: inline-block;
+  margin: 0 7px 2px 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #118676;
+}
+#carry {
+  margin-top: 12px;
+  display: block;
+  color: #006659;
+  text-align: right;
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+#carry[hidden] {
+  display: none;
+}
 .tools {
   gap: 14px;
 }
@@ -840,12 +885,34 @@ dialog::backdrop {
     margin-left: 4px;
   }
 }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .brand span,
+  #nextBeat svg:first-child {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   .wrap {
     width: min(94%, 730px);
   }
   .bar {
-    height: 64px;
+    height: auto;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+  }
+  .brand {
+    min-height: 58px;
+  }
+  .labs {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  #nextBeat {
+    gap: 8px;
+    font-size: 13px;
+    padding: 0 12px;
   }
   .tools {
     gap: 8px;
@@ -859,7 +926,7 @@ dialog::backdrop {
     padding: 13px 0 0;
   }
   #panel {
-    height: clamp(400px, 56svh, 680px);
+    height: clamp(356px, calc(56svh - 44px), 680px);
     flex: none;
     min-height: 0;
   }
@@ -892,9 +959,6 @@ dialog::backdrop {
   :root {
     --radius: 15px;
     --pad: 12px;
-  }
-  .bar {
-    height: 58px;
   }
   .brand {
     gap: 5px;
@@ -964,7 +1028,7 @@ dialog::backdrop {
     padding: 0 8px;
   }
   #panel {
-    height: clamp(345px, 56svh, 600px);
+    height: clamp(320px, calc(56svh - 50px), 600px);
   }
   .hud {
     --p: 18px;

@@ -10,7 +10,7 @@
       content="让触碰、距离和运动变成声音。用涟漪、光弦和轨道设计一件属于你的乐器，录制手势，带走声音。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/style.css?v=2" />
   </head>
   <body>
     <header>
@@ -19,6 +19,42 @@
           <img src="mark.svg" width="44" height="44" alt="" /><strong>Ripple Lab</strong
           ><span>声音交互实验室</span>
         </div>
+        <nav class="labs row" aria-label="两种玩法">
+          <span aria-current="page">自由实验</span>
+          <a id="nextBeat" href="next/" target="_blank" rel="noopener" class="row">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 42 42"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 24c5 0 6-13 11-13s7 21 13 21 6-15 14-15M2 30c7 0 8-12 12-12 5 0 6 20 13 20 6 0 8-15 13-15"
+                opacity=".55"
+              />
+              <path d="M3 17c6 0 6-12 11-12 6 0 7 21 12 21s8-16 14-16" />
+            </svg>
+            <b>下一拍 · 合奏成曲</b>
+
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 13 13 3M4 3h9v9" />
+            </svg>
+          </a>
+        </nav>
         <div class="tools">
           <div class="volume">
             <button id="mute" title="静音" aria-label="静音" data-i="volume"></button
@@ -107,6 +143,9 @@
               <canvas id="timeline" width="1400" height="110"></canvas><i id="cursor"></i>
             </div>
           </div>
+          <a id="carry" href="next/" hidden target="_blank" rel="noopener"
+            >把前两小节带去「下一拍」合奏 ↗</a
+          >
         </section>
       </section>
       <aside>
@@ -185,6 +224,6 @@
     <script src="src/audio.js"></script>
     <script src="src/visuals.js"></script>
     <script src="src/ui.js"></script>
-    <script src="src/player.js"></script>
+    <script src="src/player.js?v=2"></script>
   </body>
 </html>

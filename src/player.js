@@ -64,6 +64,32 @@
     duration = Math.max(clip.ms / 1000, (notes.at(-1)?.t ?? 0) + 0.14);
     timeline(notes, duration);
   }
+  function nextBeatLink() {
+    const phrase = [];
+    if (!example && notes.length) {
+      // Map horizontal position to the four pads. Several strings can land
+      // on one pad at the same instant, so keep only the strongest strike.
+      const first = notes[0].t;
+      const last = [];
+      for (const { t, x, gain } of notes) {
+        const time = Math.round((t - first) * 1000) / 1000;
+        if (time >= 4.8) break;
+        const lane = Lab.clamp(Math.floor(x * 4), 0, 3);
+        const power = Math.round(Lab.clamp(gain, 0.3, 1) * 100) / 100;
+        if (last[lane]?.[0] === time) {
+          last[lane][2] = Math.max(last[lane][2], power);
+        } else if (phrase.length < 24) {
+          last[lane] = [time, lane, power];
+          phrase.push(last[lane]);
+        } else break;
+      }
+    }
+    const link = $('carry');
+    link.hidden = !phrase.length || !!recording;
+    link.href = phrase.length
+      ? 'next/?from=studio#play=' + encodeURIComponent(JSON.stringify(phrase))
+      : 'next/';
+  }
   function sec(value) {
     return '0:' + Math.max(0, value).toFixed(1).padStart(4, '0');
   }
@@ -75,6 +101,7 @@
   function refresh() {
     controls(s, active);
     score();
+    nextBeatLink();
     $('take').textContent = example ? '示范手势' : '我的手势';
     $('undo').hidden = !undo;
     updateTime(0);
@@ -235,6 +262,7 @@
     stop();
     recording = { points: [], ms: 0, ratio: ratio(), origin: null };
     recUI(true);
+    $('carry').hidden = true;
     $('take').textContent = '等待触碰';
     timeline([], 30);
     updateTime(0, 30);

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#061119" />
+    <title>下一拍 · Next Beat — Ripple Lab</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <div class="brand">
+          <svg
+            viewBox="0 0 42 42"
+            width="41"
+            height="41"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+          >
+            <path
+              d="M2 24c5 0 6-13 11-13s7 21 13 21 6-15 14-15M2 30c7 0 8-12 12-12 5 0 6 20 13 20 6 0 8-15 13-15"
+              opacity=".66"
+            />
+            <path d="M3 17c6 0 6-12 11-12 6 0 7 21 12 21s8-16 14-16" /></svg
+          ><b>下一拍</b><small>NEXT BEAT</small
+          ><a id="home" href="../" target="_blank" rel="noopener" aria-label="打开 Ripple Lab 自由实验">自由实验 ↗</a>
+        </div>
+        <div class="headright">
+          <button id="settings"><i data-icon="sliders"></i>声音实验</button
+          ><button class="port" id="save"><i data-icon="save"></i>导出作品</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar">
+        <nav aria-label="玩法">
+          <button id="jam" aria-pressed="true"><i data-icon="jam"></i>合奏</button
+          ><button id="dance" aria-pressed="false"><i data-icon="pulse"></i>起舞</button
+          ><button id="sing" aria-pressed="false"><i data-icon="mic"></i>填词跟唱</button
+          ><button id="game" aria-pressed="false"><i data-icon="game"></i>音游</button>
+        </nav>
+        <div class="reply" id="reply">
+          <i data-icon="repeat"></i><label for="answer">下一小节</label>
+          <div class="switch">
+            <select id="answer" aria-label="乐器回应方式">
+              <option value="change">变奏</option>
+              <option value="echo">模仿</option>
+              <option value="off">关闭</option></select
+            ><i data-icon="down"></i>
+          </div>
+        </div>
+        <button id="motion" hidden><i data-icon="pulse"></i>用动作演奏</button>
+        <div id="singTools" hidden>
+          <button id="record"><i data-icon="mic"></i><span>录人声</span></button
+          ><button id="dropVoice" hidden>移除人声</button
+          ><button id="loop" hidden aria-pressed="false"><i data-icon="repeat"></i>循环本句</button>
+        </div>
+        <div id="source" hidden></div>
+      </div>
+      <div id="sensorStatus" hidden>
+        <span></span><meter min="0" max="1" value="0" aria-label="输入强度"></meter
+        ><button id="sensorStop">关闭输入</button>
+      </div>
+      <div class="layout">
+        <section id="perform">
+          <div class="stage" id="stage">
+            <canvas id="ocean" aria-hidden="true"></canvas>
+            <div id="sky">
+              <div class="mark"><b></b><span id="section">水面</span></div>
+              <div id="thought">
+                <div id="lead">点亮一颗水珠，开始合奏</div>
+                <div id="sublead">也可以让它先弹，听到喜欢的就接上</div>
+              </div>
+              <div id="dots"><b></b><b></b><b></b><b></b></div>
+            </div>
+            <div id="stats" hidden>
+              <div>得分 <span id="score">0</span></div>
+              <div id="judge">准备</div>
+              <div>连击 <span id="combo">0</span></div>
+            </div>
+            <div id="targets" aria-label="四颗水珠">
+              <button aria-label="青色水珠 A">A</button><button aria-label="蓝色水珠 S">S</button
+              ><button aria-label="紫色水珠 K">K</button><button aria-label="金色水珠 L">L</button>
+            </div>
+            <div id="ready" hidden>
+              <button id="go"><i data-icon="play"></i><span>开始游戏</span></button>
+              <div id="guide"></div>
+            </div>
+            <div id="result" hidden>
+              <div class="win">
+                <span id="rating"></span><b id="points"></b>
+                <p id="detail"></p>
+                <button id="again"><i data-icon="repeat"></i>再玩一次</button>
+              </div>
+            </div>
+          </div>
+          <div class="under">
+            <div id="actions">
+              <button id="surprise"><i data-icon="star"></i><span>它先弹</span></button>
+              <button id="like" aria-pressed="false">
+                <i data-icon="heart"></i><span>喜欢</span>
+              </button>
+              <span id="toneLabel"></span>
+              <button id="arrange"><i data-icon="jam"></i>编成一首</button>
+            </div>
+            <div class="player">
+              <button id="play" title="播放" aria-label="播放"></button
+              ><button id="rewind" title="从头播放" aria-label="从头播放">
+                <i data-icon="rewind"></i>
+              </button>
+              <div class="seek">
+                <canvas id="wave"></canvas
+                ><input
+                  type="range"
+                  id="seek"
+                  min="0"
+                  max="58.8"
+                  value="0"
+                  step=".01"
+                  aria-label="播放进度"
+                />
+              </div>
+              <time><span id="time">0:00</span><span class="end"> / 0:59</span></time>
+              <div class="volume">
+                <button id="mute" aria-label="静音" title="静音"></button
+                ><input type="range" id="vol" min="0" max="100" value="76" aria-label="音量" />
+              </div>
+            </div>
+            <div class="ledger">
+              <div class="chips">
+                <span class="badge"><i data-icon="pulse"></i>100 BPM</span
+                ><span id="count">还没落音</span>
+              </div>
+              <div class="edits">
+                <button id="undo" disabled><i data-icon="undo"></i>撤销</button
+                ><button id="clear" disabled><i data-icon="clear"></i>清空</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="words" hidden>
+          <div class="wordhead"><b>你的歌词</b><button id="example">试填一版</button></div>
+          <small>每行两小节 · 点时间跳到这一句</small>
+          <div id="lines"></div>
+          <div class="wordfoot">
+            <button id="restore" disabled>撤销替换</button><button id="wipe">清空歌词</button>
+          </div>
+        </section>
+      </div>
+      <div class="notes">
+        <span id="hint"></span><span id="local"><i data-icon="lock"></i>创作留在此浏览器</span>
+      </div>
+    </main>
+    <dialog id="share">
+      <div class="dhead">
+        <h2>带走《下一拍》</h2>
+        <button class="x" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <button id="htmlDown" class="choice">
+        <i data-icon="game"></i>
+        <div>可演奏的网页 <small>带上演奏、歌词和关卡，离线也能玩。不含人声和学习记录</small></div>
+        <i data-icon="save"></i>
+      </button>
+      <button id="wavDown" class="choice">
+        <i data-icon="jam"></i>
+        <div>立体声 WAV <small>伴奏、合奏及本次录下的人声</small></div>
+        <i data-icon="save"></i>
+      </button>
+      <button id="lrcDown" class="choice">
+        <i data-icon="mic"></i>
+        <div>同步歌词 LRC <small>保留每句歌词的时间点</small></div>
+        <i data-icon="save"></i>
+      </button>
+      <div id="message" role="status"></div>
+    </dialog>
+
+    <dialog id="lab">
+      <div class="dhead">
+        <h2>声音实验</h2>
+        <button class="x" aria-label="关闭设置"><i data-icon="close"></i></button>
+      </div>
+      <fieldset>
+        <legend>下一声的质感</legend>
+        <div id="tones">
+          <button>水滴</button><button>玻璃</button><button>木质</button><button>云雾</button>
+        </div>
+        <label>明亮度<input id="spark" type="range" min="0" max="100" /></label>
+        <label
+          >打破习惯的概率<input id="curiosity" type="range" min="0" max="100" /><output
+            id="odds"
+          ></output
+        ></label>
+        <label><span>空拍时主动接奏</span><input type="checkbox" id="initiative" /></label>
+        <p>只在自由合奏的变奏模式中生效。编成一首后，乐器会记住这一版。</p>
+      </fieldset>
+      <fieldset>
+        <legend>从周围听见什么</legend>
+        <button id="listen" class="choice">
+          <i data-icon="sound"></i>
+          <div>
+            导入一段声音<small
+              >从前 30 秒的强弱和明亮度生成新乐句。仅在本机分析，文件最大 20 MB。</small
+            >
+          </div>
+        </button>
+        <input type="file" accept="audio/*" hidden id="sample" />
+        <p role="status" id="listening"></p>
+        <div class="devices">
+          <button id="camera">镜头动作</button><button id="breath">吹气</button
+          ><button id="midi">MIDI</button>
+        </div>
+        <p>
+          点选才会请求权限。动作按画面四区触发，吹气用麦克风检测起音，建议戴耳机。这些输入只记下音符。
+        </p>
+        <p>两个人可以在同一键盘用 A S K L 和 Z X C V 合奏。</p>
+      </fieldset>
+      <fieldset>
+        <legend>它记得什么</legend>
+        <label>在此浏览器学习<input id="learn" type="checkbox" /></label>
+        <p id="memory"></p>
+        <p>只记音符转移、间隔和音色偏好。关闭后停止学习，也不使用已有偏好。乐谱和歌词单独保存。</p>
+        <button id="forget">清除学习记录</button>
+      </fieldset>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script id="seed" type="application/json">
+      null
+    </script>
+    <script src="visual.js"></script>
+    <script src="rhythm.js"></script>
+    <script src="groove.js"></script>
+    <script src="sensors.js"></script>
+    <script src="vocal.js"></script>
+    <script src="timbre.js"></script>
+    <script src="partner.js"></script>
+    <script src="engine.js"></script>
+    <script src="studio.js"></script>
+    <script src="surface.js"></script>
+    <script src="save.js"></script>
+  </body>
+</html>
