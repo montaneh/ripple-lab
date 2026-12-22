@@ -2,7 +2,7 @@
 
 **两根手指碰了两次水面，第三个声音从哪里来？**
 
-[自由实验 · Instrument Lab](https://montaneh.github.io/ripple-lab/)　 /　 [下一拍 · Next Beat](https://montaneh.github.io/ripple-lab/next/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
+[自由实验 · Instrument Lab](https://montaneh.github.io/ripple-lab/)　 /　 [下一拍 · Next Beat](https://montaneh.github.io/ripple-lab/next/)　 /　 [汐 · 声音伙伴](https://montaneh.github.io/ripple-lab/agent/)　 /　 [试试云雾光弦](https://montaneh.github.io/ripple-lab/#patch1=strings,cloud,x,y,free,1.65,0.32,100,true,11)　 /　 [设计与实验笔记](docs/experiments.md)　 /　 [English](#english)
 
 [![Ripple Lab 的涟漪琴工作台，水面上的两圈波相遇，右侧可以定义动作如何改变声音](docs/workbench.jpg)](https://montaneh.github.io/ripple-lab/)
 
@@ -23,6 +23,19 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 **[下一拍 · 合奏成曲](https://montaneh.github.io/ripple-lab/next/)**　也可以让乐器先开口。点「它先弹」，等到某一声让你想接下去，按 `A S K L` 或划过四颗水珠。停一会儿，听它怎么回答。想跟着跳，就点「编成一首」。
 
 两边的作品各自保存。只有录完手势再点「把前两小节带去『下一拍』合奏」，才会新开一份副本。链接片段里只有前 4.8 秒内最多 24 次落音的相对时间、位置分区和力度。原来的作品仍在原标签页。
+
+## 汐 · 一个独立探索的声音伙伴
+
+[听第一封来信《潮线 · 悬浮》](https://montaneh.github.io/ripple-lab/agent/?letter=1)　 /　 [打开汐的实验室](https://montaneh.github.io/ripple-lab/agent/)
+
+听完前半段，趁声音停下来，从光带的左边慢慢划向右边。试试在高处和低处划同一条线。汐会听你的节奏，给你一个回答。你可以关掉接奏，或把这段手势带去「下一拍」。原曲、备选版和你在各自版本上的合奏分开保存。
+
+- **寻找素材**　汐根据探索次数、上次访问和对素材的拟合进展选一个方向。它读公开的潮位、风速、地磁、地震观测，或分析授权录音中的一小段。页面会标明时间、出处和变换方式。观测数据做的是声音化，录音取的是强弱轮廓。
+- **做声音实验**　每轮变化琴弦、共鸣、滑音、空间和节奏参数，实际合成 16 个 4.8 秒的试听片段。它从声音中测量明亮度、留白、强弱变化和声场宽度的近似值。符合条件时，把其中一个发展成 19.2 秒的作品，并留下一个差异明显的版本做对比。
+- **逐渐形成自己的偏好**　最初的审美标准由设计者设定。每次入选后，汐用 16% 的权重把这次选择混入长期偏好。它还保留不同声音区域的代表作，让它们影响未来的实验。素材重复、声音太近或质量不足时可以不发信。这是可观察、可调整的计算偏好。
+- **记住共同创作**　你点的喜欢、手势和习惯的间隔另存。可在「我们的默契」里给它听一段声音。本机只提取前 24 秒的特征，不上传文件。分享链接包含这次的来源、参数和偏好快照，不带个人合奏。想保留合奏，请导出 WAV。
+
+普通网页在打开时检查距上轮是否已过六小时。网页与独立运行的本机 Agent 分开保存记忆。关闭网页不会启动后台任务。断网时仍可演奏已经载入的来信。
 
 ## 在下一拍里，把一句变成一首
 
@@ -95,6 +108,19 @@ python3 -m http.server 8000 --bind 127.0.0.1
 node --test tests/*.test.cjs
 ```
 
+### 在网页关闭时探索
+
+安装 Node.js 20 或更新版本后，可单独运行一次探索。脚本仅访问固定公开来源，默认将记忆、探索日志和声音文件留在用户主目录下的 `Ripple-Lab-Private/Tide`。可用 `RIPPLE_AGENT_HOME` 指定其他私有目录。
+
+```sh
+node agent/explore.cjs --explore
+node agent/explore.cjs --status
+node agent/explore.cjs --latest
+node agent/explore.cjs --daily
+```
+
+`--daily` 按北京时间自然日去重，适合由用户自己的任务调度器调用。只有 `status` 为 `new` 时才使用返回的 `play` 链接发出邀请。脚本本身不发送消息、不写入公开仓库。取材失败不会使用旧素材冒充新发现。
+
 ## English
 
 ### Vision
@@ -122,6 +148,25 @@ Ripple Lab is a playable workbench for inventing touch instruments. Tap two poin
 5. Choose **导出作品** for a stereo WAV mix, timed LRC lyrics or a playable offline HTML file. Recorded vocals live only in the current tab. Save the WAV before leaving. The HTML includes the score, lyrics and game, and excludes vocals, source recordings and learning history.
 
 A small on-device model learns note transitions, timing and timbre preferences. Sometimes it explores less likely continuations. You can disable learning or clear its history in **声音实验**. Its current musical vocabulary is limited. It does not browse the internet or collect sounds in the background. Audio and camera data stay on the device. Optional inputs require a compatible browser, HTTPS or localhost and explicit permission where applicable.
+
+### Tide · An independent sound partner
+
+[Play the first letter](https://montaneh.github.io/ripple-lab/agent/?letter=1) or [visit the agent](https://montaneh.github.io/ripple-lab/agent/). Draw across the light to change pitch. Move vertically to change the texture of the string. Leave a pause for the reply. The original instruments and Next Beat remain separate.
+
+Tide picks a public source, turns 16 measurements or amplitude windows into musical gestures, and renders 16 short studies. Its selection considers the sound of the actual previews, its evolving preferences, the source contour and the difference from recent works. It can decline to send a letter. Each selected piece updates its preferences and becomes a 19.2-second invitation. The listening model is intentionally small and inspectable. Personal favorites, timing and duets are held separately in the browser.
+
+The browser can explore on opening. For a separate persistent agent, run `node agent/explore.cjs --daily` locally with Node.js 20+ and an optional scheduler. A new letter returns a WAV path and playable link. The command does not send messages. Browser and local runner memories are independent. The invitation carries a snapshot, and the browser never sends your performance back.
+
+### Sources / 取材出处
+
+[NOAA San Francisco water levels](https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290) · [NOAA planetary K-index](https://www.swpc.noaa.gov/products/planetary-k-index) · [NWS New York wind observations](https://www.weather.gov/wrh/timeseries?site=KJFK) · [USGS earthquake feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php)
+
+CC0 recordings on Wikimedia Commons supply a bounded catalog of 13 short excerpts. Only relative amplitude contours drive synthesis. The original recordings are not bundled.
+
+- [Black-capped Chickadee](https://commons.wikimedia.org/wiki/File:Black-capped_Chickadee_201947598.wav) and [Black-billed Magpie](https://commons.wikimedia.org/wiki/File:Black-billed_Magpie_202284459.wav) by \*ngoomie
+- [Train passing by in the Wirikuta Desert](https://commons.wikimedia.org/wiki/File:Train_passing_by_in_the_Wirikuta_Desert_%28Mexico%2C_SLP%29.wav) by felix.blume
+- [Light Rain, Distant Thunder](https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav) by kvgarlic
+- [Bicycle Bell](https://commons.wikimedia.org/wiki/File:156064_marcolo91_bicycle-bell.wav) by marcolo91
 
 ### Future explorations
 

@@ -1134,3 +1134,72 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+#tideAgent {
+  color: #baffe9;
+  background: #102332;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #183544;
+  border-radius: 22px;
+  min-height: 40px;
+  padding: 0 14px;
+  line-height: 1.25;
+  text-decoration: none;
+  font-weight: 600;
+}
+#tideAgent span {
+  font-weight: 500;
+}
+#tideAgent span::before {
+  display: none;
+}
+#tideAgent:hover {
+  background: #194257;
+}
+@media (min-width: 901px) and (max-width: 1270px) {
+  .bar .brand span {
+    display: none;
+  }
+  .labs {
+    gap: 10px;
+  }
+  #nextBeat,
+  #tideAgent {
+    padding: 0 11px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1030px) {
+  #tideAgent span {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  .labs {
+    gap: 5px;
+  }
+  #nextBeat,
+  #tideAgent {
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  #nextBeat svg:first-child,
+  #tideAgent svg {
+    display: none;
+  }
+}
+@media (max-width: 367px) {
+  #tideAgent span {
+    display: none;
+  }
+  .labs {
+    font-size: 12px;
+  }
+  #nextBeat,
+  #tideAgent {
+    padding: 0 8px;
+  }
+}
