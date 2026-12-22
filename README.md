@@ -12,6 +12,10 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 > **希望 Ripple Lab 最终能让一个从未学过乐器的人，创造出一件世界上只有他自己才会发明的乐器。**
 
+我也希望这件乐器能和我一样，不断地学习和探索这个世界，慢慢拥有自己的审美和创造力。等我们有了默契，它偶尔会打破我们已经习惯的演奏方式，主动奏出一些我从未听过、甚至从未想象过的声音。
+
+**有时候，我想跟着它弹。** 也许它先奏出的那一声，会让我突然有了灵感，忍不住用一个从没试过的动作去回应，听听我们还能用声音表达什么。
+
 ## 第一件作品，试着写一场雨
 
 1. 点两下水面，让两个落点隔开一点。听完两声水滴，留意波纹相遇时多出来的那一声。鼠标可以开启「模拟双指」。
@@ -50,7 +54,7 @@ Ripple Lab 是一张可以演奏的实验台。你可以从一次轻触开始，
 
 - **自定义声音生成规则**　能不能亲手画一条曲线，决定手指滑到多快时，一滴水声会变成一场雨？
 - **身体动作与呼吸输入**　能不能用一次呼气决定声音延续多久，用身体重心的转移改变音色？
-- **AI 辅助声音探索**　当你说「我想听见冰面下的水流」，AI 能否给出几种可演奏的声音，让你边听边改，直到它接近你脑海里的那一声？
+- **和 AI 一起探索声音**　当你说「我想听见冰面下的水流」，它能否陪你一点点调出想象中的声音？另一天，它能否主动把鸟群起飞时振翅的节奏织进水声里，让你第一次想到用手指把一群声音聚拢、放飞？
 - **多人感知共创**　两个人各自带着一套声音规则进入同一片水面，能否只在波纹相遇时，共同创造出第三种声音？
 - **脑机接口实验**　如果你想象自己在拨弦，能否从脑电信号中找到可重复的变化，让它控制声音的某个细节？
 
@@ -76,6 +80,10 @@ node --test tests/engine.test.cjs
 
 > **I hope Ripple Lab will one day let someone who has never learned to play an instrument invent one that only they could have imagined.**
 
+I hope this instrument will keep learning and exploring the world alongside me, developing a sense of beauty and a creative imagination of its own. Once we know each other’s rhythms, I’d love for it to occasionally break our familiar patterns and surprise me with sounds I’ve never heard or even imagined.
+
+**Sometimes I want to follow its lead.** Its opening note might inspire me to answer with a gesture I’ve never tried, just to hear what else we could express together.
+
 ### Play Ripple Lab
 
 Ripple Lab is a playable workbench for inventing touch instruments. Tap two points and listen for the note that arrives when their waves meet. Record a gesture once, then hear the same motion pluck strings or drive overlapping clocks. Map position, radius or speed to pitch and brightness. Switch between A and B to hear what changed.
@@ -88,6 +96,6 @@ Here are five questions I’d like to explore in future versions of Ripple Lab.
 
 - **Custom sound generation rules** — Could you draw a curve that decides how fast your finger has to move before a single drop turns into a rainstorm?
 - **Movement and breath** — Could a single exhale set the length of a note, while a shift in your weight changes its timbre?
-- **AI-assisted sound exploration** — If you said, “I want to hear water flowing beneath the ice,” could AI offer several playable sounds for you to shape by ear until one matches what you imagined?
+- **Exploring sound with AI** — If you said, “I want to hear water flowing beneath the ice,” could the instrument help you shape that sound by ear? What if, another day, it surprised you by weaving the wingbeats of a flock taking flight into that current? Would you reach out to gather the sounds under your fingertips and set them free?
 - **Creating together through shared perception** — Could two people bring their own sound rules to the same pool and create a third sound together only when their ripples meet?
 - **Brain–computer interface experiments** — When you imagine plucking a string, could we find a repeatable change in your EEG signal and use it to control one detail of the sound?
